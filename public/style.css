@@ -23,14 +23,13 @@ button { cursor: pointer; }
    START / LOBBY
 ========================= */
 #startScreen {
-    width: min(760px, calc(100vw - 36px));
-    min-height: 100vh;
-    margin: 0 auto;
-    padding: 54px 0 70px;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 20px;
+    width: 100%;
+    min-height: 100vh;
+    padding: 40px 20px;
+    box-sizing: border-box;
 }
 
 #startScreen > h1 {
@@ -58,16 +57,14 @@ button { cursor: pointer; }
 #roomInfo,
 #characterDetail {
     width: 100%;
-    background: rgba(8, 12, 22, .88);
-    border: 1px solid rgba(104, 130, 185, .23);
-    border-radius: 14px;
-    box-shadow: 0 20px 60px rgba(0,0,0,.28), inset 0 1px rgba(255,255,255,.025);
+    padding: 18px;
+    box-sizing: border-box;
 }
 
 /* 로그인 */
 #authPanel {
-    width: min(430px, 100%);
-    padding: 25px 30px;
+    width: 100%;
+    max-width: 420px;
 }
 
 #loginPanel h2 {
@@ -174,10 +171,9 @@ button { cursor: pointer; }
 
 /* 매칭 */
 #roomPanel {
-    padding: 19px;
-    display: grid;
-    grid-template-columns: minmax(0,1fr) 120px 120px;
-    gap: 9px;
+    width: 100%;
+    max-width: 600px;
+    margin: 20px auto;
 }
 
 #roomCodeInput { margin:0; }
@@ -216,10 +212,8 @@ button { cursor: pointer; }
 ========================= */
 #characterSelect {
     width: 100%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 10px;
+    max-width: 760px;
+    margin: 20px auto 0;
 }
 
 #characterDetail {
@@ -251,11 +245,11 @@ button { cursor: pointer; }
 
 .skill-loadout {
     display: grid;
-    grid-template-columns: 1fr 1.15fr 1fr;
+    grid-template-columns: 1fr 1.3fr 1fr;
     align-items: center;
-    gap: 18px;
-    min-height: 150px;
-    padding: 17px 0;
+    gap: 15px;
+    min-height: 0;
+    height: 120px;
 }
 
 .skill-slot {
@@ -322,16 +316,9 @@ button { cursor: pointer; }
 }
 
 .basic-skill {
-    width:min(380px,100%);
-    min-height:62px;
-    margin:0 auto;
-    padding:10px 15px;
-    display:flex;
-    align-items:center;
-    gap:13px;
-    background:#080d17;
-    border:1px solid #1d2840;
-    border-radius:10px;
+    margin: 10px auto;
+    padding: 8px 15px;
+    max-width: 300px;
 }
 
 .basic-skill-key {
@@ -365,24 +352,16 @@ button { cursor: pointer; }
 }
 
 .selected-character {
-    width:100%;
-    padding:10px 15px;
-    text-align:center;
-    color:#7d89a4;
-    font-size:11px;
-    background:#080d17;
-    border:1px solid #18233a;
-    border-radius:8px;
+    margin-top: 12px;
+    padding: 8px 15px;
 }
 
 .selected-character strong { color:#dce6ff; margin-left:7px; }
 
 #readyButton {
-    width:180px;
-    height:43px;
-    margin-top:3px;
-    font-size:14px;
-    font-weight:900;
+    width: 180px;
+    height: 45px;
+    margin: 15px auto 0;
 }
 
 /* 스킬 선택기 */
