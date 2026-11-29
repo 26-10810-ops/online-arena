@@ -446,25 +446,25 @@ const skillDefinitions = {
     swordWave: { name: "검의 충격파", cooldown: 4500, damage: 25, type: "projectile", projectileType: "swordWave", speed: 9, radius: 16, life: 900, maxDistance: 260 },
     dashSlash: { name: "돌진 베기", cooldown: 5000, damage: 22, type: "dash", range: 110 },
     spinSlash: { name: "회전 베기", cooldown: 4000, damage: 18, type: "area", range: 140 },
-    groundSmash: { name: "지면 강타", cooldown: 5000, damage: 24, type: "area", range: 160 },
+    groundSmash: { name: "지면 강타", cooldown: 5000, damage: 24, type: "area", range: 220 },
     counter: { name: "반격", cooldown: 6000, damage: 25, type: "counter" },
     poisonShuriken: { name: "독 수리검", cooldown: 5000, damage: 8, type: "projectile", projectileType: "poisonShuriken", speed: 10, radius: 13, life: 1200, maxDistance: 500 },
-    smoke: { name: "연막", cooldown: 5500, type: "smoke", duration: 1800 },
+    smoke: { name: "연막", cooldown: 5500, type: "smoke", duration: 2500 },
     shurikenRain: { name: "수리검 난사", cooldown: 4500, damage: 6, type: "burst", count: 5, spread: 0.55 },
     shadowStep: { name: "그림자 이동", cooldown: 5000, type: "teleport", distance: 220 },
     tripleStrike: { name: "삼연격", cooldown: 4500, damage: 8, type: "multiMelee", range: 110, count: 3, interval: 140 },
     bigFireball: { name: "대형 파이어볼", cooldown: 4000, damage: 30, type: "projectile", projectileType: "bigFireball", speed: 7, radius: 30, life: 1700, maxDistance: 500 },
     barrier: { name: "마법 방어막", cooldown: 6000, type: "shield", duration: 1800 },
-    ice: { name: "빙결", cooldown: 4500, damage: 10, type: "slow", range: 350, duration: 2200, multiplier: 0.45 },
+    ice: { name: "빙결", cooldown: 4500, damage: 10, type: "slow", range: 350, duration: 1500, multiplier: 0 },
     teleport: { name: "순간이동", cooldown: 5000, type: "teleport", distance: 240 },
     meteor: { name: "메테오", cooldown: 6500, damage: 28, type: "targetArea", range: 260, radius: 90 },
-    magicArrow: { name: "마법 화살", cooldown: 3000, damage: 16, type: "projectile", projectileType: "magicArrow", speed: 12, radius: 9, life: 1200, maxDistance: 450 },
+    magicArrow: { name: "마법 화살", cooldown: 3000, damage: 25, type: "projectile", projectileType: "magicArrow", speed: 18, radius: 9, life: 1200, maxDistance: 450 },
     emp: { name: "EMP 폭발", cooldown: 4500, damage: 25, type: "area", range: 160 },
-    missile: { name: "미사일 발사", cooldown: 5000, damage: 30, type: "projectile", projectileType: "missile", speed: 6, radius: 16, life: 1800, maxDistance: 500 },
+    missile: { name: "미사일 발사", cooldown: 5000, damage: 20, type: "projectile", projectileType: "missile", speed: 6, radius: 16, life: 1800, maxDistance: 500 },
     rocketPunch: { name: "로켓 펀치", cooldown: 4500, damage: 24, type: "projectile", projectileType: "rocketPunch", speed: 12, radius: 18, life: 1100, maxDistance: 350 },
     laser: { name: "레이저", cooldown: 5000, damage: 26, type: "projectile", projectileType: "laser", speed: 18, radius: 10, life: 700, maxDistance: 500 },
-    armor: { name: "강화 장갑", cooldown: 6000, type: "armor", duration: 2500, reduction: 0.5 },
-    drone: { name: "공격 드론", cooldown: 5500, damage: 22, type: "projectile", projectileType: "drone", speed: 5, radius: 17, life: 2200, maxDistance: 500 }
+    armor: { name: "강화 장갑", cooldown: 6000, type: "armor", duration: 2500, reduction: 1 },
+    drone: { name: "공격 드론", cooldown: 5500, damage: 22, type: "projectile", projectileType: "drone", speed: 10, radius: 17, life: 2200, maxDistance: 500 }
 };
 
 
@@ -877,17 +877,13 @@ function createPlayer(
 
         shield: false,
 
+        armorUntil: 0,
 
 
 
+        smokeUntil: 0,
 
 
-
-
-
-
-
-        
         skillLoadout: {
             1: null,
             2: null
@@ -940,6 +936,7 @@ function createPlayer(
 
 
         },
+        empUntil: 0,
 
 
 
@@ -1998,7 +1995,9 @@ function publicPlayer(
 
 
 
-            player.direction
+            player.direction,
+
+        smokeUntil: player.smokeUntil
 
 
 
@@ -2592,6 +2591,12 @@ function damage(
     if (target.smokeUntil && Date.now() < target.smokeUntil) {
         reduction = Math.max(reduction, 0.35);
     }
+    if (
+        target.armorUntil &&
+        target.armorUntil > Date.now()
+    ) {
+        return;
+    }
 
     const finalDamage = amount * (1 - reduction);
 
@@ -2948,6 +2953,57 @@ function melee(
 
 
 }
+function directionalMelee(
+    room,
+    player,
+    damageAmount,
+    range,
+    direction
+) {
+    const target = opponent(room, player.id);
+
+    if (!target) {
+        return;
+    }
+
+    if (target.shield) {
+        return;
+    }
+
+    const dx =
+        target.x + PLAYER_SIZE / 2
+        - (player.x + PLAYER_SIZE / 2);
+
+    const dy =
+        target.y + PLAYER_SIZE / 2
+        - (player.y + PLAYER_SIZE / 2);
+
+    const distanceToTarget =
+        Math.hypot(dx, dy);
+
+    if (distanceToTarget > range) {
+        return;
+    }
+
+    const targetDirection =
+        normalize(dx, dy);
+
+    const dot =
+        direction.x * targetDirection.x +
+        direction.y * targetDirection.y;
+
+    // 약 90도 범위 안에 있는 적만 공격
+    if (dot < 0.5) {
+        return;
+    }
+
+    damage(
+        room,
+        player,
+        target,
+        damageAmount
+    );
+}
 // ==========================
 // 광역 공격
 // ==========================
@@ -3155,7 +3211,7 @@ function addProjectile(
         bigFireball: {
             speed: 7, damage: 30, radius: 30, life: 1700, maxDistance: 500
         },
-        magicArrow: { speed: 12, damage: 16, radius: 9, life: 1200, maxDistance: 450 },
+        magicArrow: { speed: 18, damage: 25, radius: 9, life: 1200, maxDistance: 450 },
         missile: { speed: 6, damage: 30, radius: 16, life: 1800, maxDistance: 500 },
         rocketPunch: { speed: 12, damage: 24, radius: 18, life: 1100, maxDistance: 350 },
         laser: { speed: 18, damage: 26, radius: 10, life: 700, maxDistance: 500 },
@@ -3698,8 +3754,8 @@ function executeSelectedSkill(room, player, skillId, direction) {
     }
     if (skillId === "poisonShuriken") { addProjectile(room, player, "poisonShuriken", d); return; }
     if (skillId === "smoke") {
-        player.smokeUntil = Date.now() + skill.duration;
-        io.to(room.code).emit("smokeEffect", { playerId: player.id, x: player.x + PLAYER_SIZE / 2, y: player.y + PLAYER_SIZE / 2, duration: skill.duration });
+        player.smokeUntil = Date.now() + 2500;
+        io.to(room.code).emit("smokeEffect", { playerId : player.id, duration : 2500});
         return;
     }
     if (skillId === "shurikenRain") {
@@ -3719,14 +3775,75 @@ function executeSelectedSkill(room, player, skillId, direction) {
         return;
     }
     if (skillId === "tripleStrike") {
-        let count = 0;
-        const strike = () => {
-            const r = rooms[room.code]; const p = r?.players[player.id];
-            if (!r || !p || !r.started) return;
-            melee(r, p, skill.damage, skill.range); count++;
-            if (count < skill.count) setTimeout(strike, skill.interval);
-        };
-        strike(); return;
+
+        let currentDirection = d;
+
+        const rotate60 = (dir) => ({
+            x:
+                dir.x * Math.cos(Math.PI / 3)
+                - dir.y * Math.sin(Math.PI / 3),
+
+            y:
+                dir.x * Math.sin(Math.PI / 3)
+                + dir.y * Math.cos(Math.PI / 3)
+        });
+
+        let step = 0;
+
+        const triangleMove = setInterval(() => {
+
+            if (
+                !rooms[room.code] ||
+                !rooms[room.code].players[player.id] ||
+                !room.started
+            ) {
+                clearInterval(triangleMove);
+                return;
+            }
+
+            player.x +=
+                currentDirection.x * 55;
+
+            player.y +=
+                currentDirection.y * 55;
+
+            player.x = Math.max(
+                0,
+                Math.min(
+                    WIDTH - PLAYER_SIZE,
+                    player.x
+                )
+            );
+            
+
+                player.y = Math.max(
+                0,
+                Math.min(
+                    HEIGHT - PLAYER_SIZE,
+                    player.y
+                )
+            );
+
+            melee(
+                room,
+                player,
+                8,
+                90
+            );
+
+            step++;
+
+            currentDirection =
+                rotate60(currentDirection);
+
+            if (step >= 3) {
+                clearInterval(triangleMove);
+            }
+            
+
+        }, 140);
+
+        return;
     }
     if (skillId === "bigFireball") { addProjectile(room, player, "bigFireball", d); return; }
     if (skillId === "barrier") {
@@ -3748,10 +3865,53 @@ function executeSelectedSkill(room, player, skillId, direction) {
         return;
     }
     if (skillId === "meteor") {
-        const x = player.x + PLAYER_SIZE / 2 + d.x * skill.range;
-        const y = player.y + PLAYER_SIZE / 2 + d.y * skill.range;
-        areaDamageAtPoint(room, player, x, y, skill.damage, skill.radius);
-        io.to(room.code).emit("meteorEffect", { x, y, radius: skill.radius });
+
+        const targetX =
+            player.x +
+            PLAYER_SIZE / 2 +
+            d.x * 260;
+
+        const targetY =
+            player.y +
+            PLAYER_SIZE / 2 +
+            d.y * 260;
+
+        const meteorOffsets = [
+            { x: -45, y: -20 },
+            { x: 0, y: 0 },
+            { x: 45, y: 20 }
+        ];
+
+        meteorOffsets.forEach((offset, index) => {
+
+            setTimeout(() => {
+
+                if (!rooms[room.code]) {
+                return;
+                }
+
+                areaDamageAtPoint(
+                    room,
+                    player,
+                    targetX + offset.x,
+                    targetY + offset.y,
+                    28,
+                    90
+                );
+
+                io.to(room.code).emit(
+                    "meteorImpact",
+                    {
+                        playerId: player.id,
+                        x: targetX + offset.x,
+                        y: targetY + offset.y
+                    }
+                );
+
+            }, index * 180);
+
+        });
+
         return;
     }
     if (skillId === "magicArrow") { addProjectile(room, player, "magicArrow", d); return; }
@@ -3774,12 +3934,30 @@ function executeSelectedSkill(room, player, skillId, direction) {
         return;
     }
     if (skillId === "drone") {
-        addProjectile(room, player, "drone", d);
-        const drone = room.projectiles[room.projectiles.length - 1];
-        if (drone) {
-            drone.life = 4000; drone.maxLife = 4000; drone.speed = 5;
-            drone.homing = true; drone.turnRate = 0.18; drone.damage = skill.damage;
+
+        const directions = [
+            { x: 1, y: 0 },
+            { x: -1, y: 0 },
+            { x: 0, y: 1 },
+            { x: 0, y: -1 },
+            { x: 0.707, y: 0.707 },
+            { x: -0.707, y: 0.707 },
+            { x: 0.707, y: -0.707 },
+            { x: -0.707, y: -0.707 }
+        ];
+
+        for (const direction of directions) {
+
+            addProjectile(
+                room,
+                player,
+                "drone",
+                direction
+            );
+
         }
+
+        return;
     }
 }
 
@@ -4700,6 +4878,12 @@ function movementTick() {
                     )
 
                 );
+            if (
+                player.empUntil &&
+                player.empUntil > Date.now()
+            ) {
+                speed = 0;
+            }
 
         }
 
@@ -7801,53 +7985,15 @@ socket.on(
 
 
                 else if (
-
-
-
-                    player.character ===
-
-
-
-                    "knight"
-
-
-
+                    player.character === "knight"
                 ) {
-
-
-
-
-
-
-
-                    melee(
-
-
-
+                    directionalMelee(
                         room,
-
-
-
                         player,
-
-
-
                         15,
-
-
-
-                        90
-
-
-
+                        90,
+                        direction
                     );
-
-
-
-
-
-
-
                 }
 
 // 로봇**

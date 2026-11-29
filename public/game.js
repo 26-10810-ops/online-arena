@@ -4209,13 +4209,22 @@ function updatePlayerInterpolation() {
 
         // 상대 캐릭터
         else {
+            const hiddenBySmoke =
+                state.smokeUntil &&
+                state.smokeUntil > Date.now();
 
-            enemy.style.left =
-                `${state.x}px`;
+            enemy.style.display =
+                hiddenBySmoke
+                    ? "none"
+                    : "block";
 
-            enemy.style.top =
-                `${state.y}px`;
+            if (!hiddenBySmoke) {
+                enemy.style.left =
+                    `${state.x}px`;
 
+                enemy.style.top =
+                    `${state.y}px`;
+            }
         }
 
     }
@@ -5441,16 +5450,44 @@ function showNewSkillEffect(p, data) {
     else if (skillId === "emp") ring(120,"⚡","#65e7ff");
     else if (skillId === "missile") ring(100,"🚀","#ff8a00");
     else if (skillId === "spinSlash") ring(110,"⚔️","#ffd45a");
-    else if (skillId === "groundSmash") ring(140,"💥","#ff9d3c");
+    else if (skillId === "groundSmash") ring(220,"💥","#ff9d3c");
     else if (skillId === "smoke") ring(150,"☁️","#a9a9a9");
     else if (skillId === "shurikenRain") ring(120,"✦","#7ddcff");
     else if (skillId === "shadowStep") ring(80,"🌑","#9d7cff");
     else if (skillId === "tripleStrike") ring(100,"⚔️","#7ddcff");
-    else if (skillId === "ice") ring(110,"❄️","#7de8ff");
+    else if (skillId === "ice") {
+        ring(110, "❄️", "#7de8ff");
+
+        const freeze =
+            createVFX(
+                "freeze-effect",
+                p.x + 27.5,
+                p.y + 27.5,
+                100,
+                100
+            );
+
+        freeze.style.border =
+            "3px solid #7de8ff";
+
+        freeze.style.background =
+            "rgba(100,220,255,0.18)";
+
+        freeze.style.boxShadow =
+            "0 0 30px rgba(100,220,255,0.8)";
+    }
     else if (skillId === "teleport") ring(90,"✨","#c58cff");
     else if (skillId === "meteor") ring(150,"☄️","#ff6a22");
     else if (skillId === "armor") ring(110,"🛡️","#8fa8c8");
-    else if (skillId === "rocketPunch") ring(100,"👊","#ff5d5d");
+    else if (skillId === "rocketPunch") {
+
+        ring(
+            120,
+            "💥",
+            "#ff5d5d"
+        );
+
+    }
     else if (skillId === "laser") ring(100,"⚡","#66eaff");
     else if (skillId === "drone") ring(100,"🤖","#aab5c5");
     else if (skillId === "counter") ring(100,"↩️","#ffd45a");
