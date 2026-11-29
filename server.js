@@ -477,6 +477,13 @@ const skillDefinitions = {
 
 
 
+const characterSkillPool = {
+    knight: ["shieldBash", "swordWave", "dashSlash", "spinSlash", "groundSmash", "counter"],
+    ninja: ["dashSlash", "poisonShuriken", "smoke", "shurikenRain", "shadowStep", "tripleStrike"],
+    wizard: ["bigFireball", "barrier", "ice", "teleport", "meteor", "magicArrow"],
+    robot: ["emp", "missile", "rocketPunch", "laser", "armor", "drone"]
+};
+
 const CHARACTER_SPEED = {
 
 
@@ -1008,6 +1015,11 @@ function createPlayer(
         slowUntil: 0,
         slowMultiplier: 1,
         damageReduction: 0,
+        counter: false,
+        counterUntil: 0,
+        invulnerableUntil: 0,
+        smokeUntil: 0,
+        empUntil: 0,
 
         input: { x: 0, y: 0 }
 
@@ -1674,6 +1686,15 @@ function resetPlayer(
 
 
         null;
+
+    player.counter = false;
+    player.counterUntil = 0;
+    player.invulnerableUntil = 0;
+    player.smokeUntil = 0;
+    player.empUntil = 0;
+    player.slowUntil = 0;
+    player.slowMultiplier = 1;
+    player.damageReduction = 0;
 
 
 
@@ -2549,7 +2570,28 @@ function damage(
 
 
 
-    const reduction = target.damageReduction || 0;
+    if (target.invulnerableUntil && Date.now() < target.invulnerableUntil) {
+        return false;
+    }
+
+    if (target.counter && Date.now() < target.counterUntil) {
+        target.counter = false;
+        target.counterUntil = 0;
+        if (attacker && attacker.id !== target.id && attacker.hp > 0) {
+            damage(room, target, attacker, 25);
+        }
+        io.to(room.code).emit("counterEffect", {
+            playerId: target.id,
+            attackerId: attacker?.id || null
+        });
+        return false;
+    }
+
+    let reduction = target.damageReduction || 0;
+
+    if (target.smokeUntil && Date.now() < target.smokeUntil) {
+        reduction = Math.max(reduction, 0.35);
+    }
 
     const finalDamage = amount * (1 - reduction);
 
@@ -3591,6 +3633,39 @@ function areaDamageAtPoint(room, player, x, y, damageAmount, range) {
     }
 }
 
+function applySlow(target, duration, multiplier) {
+    target.slowUntil = Math.max(target.slowUntil || 0, Date.now() + duration);
+    target.slowMultiplier = Math.min(target.slowMultiplier || 1, multiplier);
+}
+
+function laserDamage(room, player, direction, damageAmount, range) {
+    const d = normalize(direction.x, direction.y);
+    const startX = player.x + PLAYER_SIZE / 2;
+    const startY = player.y + PLAYER_SIZE / 2;
+    let hitTarget = null;
+    let bestDistance = Infinity;
+
+    for (const target of Object.values(room.players)) {
+        if (target.id === player.id || target.hp <= 0 || target.shield) continue;
+        const tx = target.x + PLAYER_SIZE / 2;
+        const ty = target.y + PLAYER_SIZE / 2;
+        const vx = tx - startX;
+        const vy = ty - startY;
+        const forward = vx * d.x + vy * d.y;
+        if (forward < 0 || forward > range) continue;
+        const closestX = startX + d.x * forward;
+        const closestY = startY + d.y * forward;
+        const perpendicular = Math.hypot(tx - closestX, ty - closestY);
+        if (perpendicular <= PLAYER_SIZE * 0.65 && forward < bestDistance) {
+            bestDistance = forward;
+            hitTarget = target;
+        }
+    }
+
+    if (hitTarget) damage(room, player, hitTarget, damageAmount);
+    io.to(room.code).emit("laserEffect", { playerId: player.id, direction: d, range });
+}
+
 function executeSelectedSkill(room, player, skillId, direction) {
     const skill = skillDefinitions[skillId];
     if (!skill) return;
@@ -3603,15 +3678,27 @@ function executeSelectedSkill(room, player, skillId, direction) {
         else player.dash = { direction: d, steps: 3, stepDistance: 85, damage: skill.damage };
         return;
     }
-    if (["spinSlash", "groundSmash", "emp"].includes(skillId)) { areaDamage(room, player, skill.damage, skill.range); return; }
-    if (skillId === "counter") {
-        player.shield = true;
-        setTimeout(() => { const p = rooms[room.code]?.players[player.id]; if (p) p.shield = false; }, 1500);
+    if (skillId === "spinSlash") { areaDamage(room, player, skill.damage, skill.range); return; }
+    if (skillId === "groundSmash") {
+        areaDamage(room, player, skill.damage, skill.range);
+        const target = opponent(room, player.id);
+        if (target && distance(player, target) <= skill.range && !target.shield) applySlow(target, 1200, 0.45);
+        io.to(room.code).emit("groundSmashEffect", { playerId: player.id, radius: skill.range });
         return;
     }
-
+    if (skillId === "counter") {
+        player.counter = true;
+        player.counterUntil = Date.now() + 1500;
+        io.to(room.code).emit("counterReadyEffect", { playerId: player.id, duration: 1500 });
+        setTimeout(() => {
+            const p = rooms[room.code]?.players[player.id];
+            if (p && Date.now() >= p.counterUntil) { p.counter = false; p.counterUntil = 0; }
+        }, 1550);
+        return;
+    }
     if (skillId === "poisonShuriken") { addProjectile(room, player, "poisonShuriken", d); return; }
     if (skillId === "smoke") {
+        player.smokeUntil = Date.now() + skill.duration;
         io.to(room.code).emit("smokeEffect", { playerId: player.id, x: player.x + PLAYER_SIZE / 2, y: player.y + PLAYER_SIZE / 2, duration: skill.duration });
         return;
     }
@@ -3628,6 +3715,7 @@ function executeSelectedSkill(room, player, skillId, direction) {
     if (skillId === "shadowStep") {
         player.x = Math.max(0, Math.min(WIDTH - PLAYER_SIZE, player.x + d.x * skill.distance));
         player.y = Math.max(0, Math.min(HEIGHT - PLAYER_SIZE, player.y + d.y * skill.distance));
+        player.invulnerableUntil = Date.now() + 500;
         return;
     }
     if (skillId === "tripleStrike") {
@@ -3640,7 +3728,6 @@ function executeSelectedSkill(room, player, skillId, direction) {
         };
         strike(); return;
     }
-
     if (skillId === "bigFireball") { addProjectile(room, player, "bigFireball", d); return; }
     if (skillId === "barrier") {
         player.shield = true;
@@ -3651,8 +3738,7 @@ function executeSelectedSkill(room, player, skillId, direction) {
         const target = opponent(room, player.id);
         if (target && distance(player, target) <= skill.range && !target.shield) {
             damage(room, player, target, skill.damage);
-            target.slowUntil = Date.now() + skill.duration;
-            target.slowMultiplier = skill.multiplier;
+            applySlow(target, skill.duration, skill.multiplier);
         }
         return;
     }
@@ -3669,13 +3755,31 @@ function executeSelectedSkill(room, player, skillId, direction) {
         return;
     }
     if (skillId === "magicArrow") { addProjectile(room, player, "magicArrow", d); return; }
-
-    if (["missile", "rocketPunch", "laser", "drone"].includes(skillId)) {
-        addProjectile(room, player, skill.projectileType, d); return;
+    if (skillId === "emp") {
+        areaDamage(room, player, skill.damage, skill.range);
+        const target = opponent(room, player.id);
+        if (target && distance(player, target) <= skill.range && !target.shield) {
+            target.empUntil = Date.now() + 1500;
+            applySlow(target, 1500, 0.5);
+        }
+        io.to(room.code).emit("empEffect", { playerId: player.id, radius: skill.range });
+        return;
     }
+    if (skillId === "missile") { addProjectile(room, player, "missile", d); return; }
+    if (skillId === "rocketPunch") { addProjectile(room, player, "rocketPunch", d); return; }
+    if (skillId === "laser") { laserDamage(room, player, d, skill.damage, 500); return; }
     if (skillId === "armor") {
         player.damageReduction = skill.reduction;
         setTimeout(() => { const p = rooms[room.code]?.players[player.id]; if (p) p.damageReduction = 0; }, skill.duration);
+        return;
+    }
+    if (skillId === "drone") {
+        addProjectile(room, player, "drone", d);
+        const drone = room.projectiles[room.projectiles.length - 1];
+        if (drone) {
+            drone.life = 4000; drone.maxLife = 4000; drone.speed = 5;
+            drone.homing = true; drone.turnRate = 0.18; drone.damage = skill.damage;
+        }
     }
 }
 
@@ -3701,6 +3805,10 @@ function useSkill1(
         skillDefinitions[
             skillId
         ];
+
+    if (!characterSkillPool[player.character]?.includes(skillId)) {
+        return;
+    }
 
 
     if (!skill) {
@@ -3814,6 +3922,10 @@ function useSkill2(
         skillDefinitions[
             skillId
         ];
+
+    if (!characterSkillPool[player.character]?.includes(skillId)) {
+        return;
+    }
 
 
     if (!skill) {
@@ -5258,6 +5370,25 @@ function gameTick() {
 
 
                 room.projectiles[i];
+
+            if (projectile.type === "missile" || projectile.homing) {
+                const targetPlayer = opponent(room, projectile.ownerId);
+                if (targetPlayer && targetPlayer.hp > 0) {
+                    const desired = normalize(
+                        targetPlayer.x + PLAYER_SIZE / 2 - projectile.x,
+                        targetPlayer.y + PLAYER_SIZE / 2 - projectile.y
+                    );
+                    const current = normalize(projectile.vx, projectile.vy);
+                    const turnRate = projectile.turnRate || 0.12;
+                    const blended = normalize(
+                        current.x * (1 - turnRate) + desired.x * turnRate,
+                        current.y * (1 - turnRate) + desired.y * turnRate
+                    );
+                    const speed = projectile.type === "missile" ? 6 : (projectile.speed || 5);
+                    projectile.vx = blended.x * speed;
+                    projectile.vy = blended.y * speed;
+                }
+            }
 
 
 

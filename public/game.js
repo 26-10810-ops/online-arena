@@ -277,99 +277,19 @@ function playCharacterAttackSound(
 // 캐릭터별 스킬음
 // ==============================
 
-function playCharacterSkillSound(
-    character,
-    skill
-) {
-
-    if (
-        character === "knight"
-    ) {
-
-        if (skill === 1) {
-
-            playGameSound(
-                "knightSkill1"
-            );
-
-        }
-
-        else if (skill === 2) {
-
-            playGameSound(
-                "knightSkill2"
-            );
-
-        }
-
-    }
-
-    else if (
-        character === "ninja"
-    ) {
-
-        if (skill === 1) {
-
-            playGameSound(
-                "ninjaSkill1"
-            );
-
-        }
-
-        else if (skill === 2) {
-
-            playGameSound(
-                "ninjaSkill2"
-            );
-
-        }
-
-    }
-
-    else if (
-        character === "wizard"
-    ) {
-
-        if (skill === 1) {
-
-            playGameSound(
-                "wizardSkill1"
-            );
-
-        }
-
-        else if (skill === 2) {
-
-            playGameSound(
-                "wizardSkill2"
-            );
-
-        }
-
-    }
-
-    else if (
-        character === "robot"
-    ) {
-
-        if (skill === 1) {
-
-            playGameSound(
-                "robotSkill1"
-            );
-
-        }
-
-        else if (skill === 2) {
-
-            playGameSound(
-                "robotSkill2"
-            );
-
-        }
-
-    }
-
+function playCharacterSkillSound(skillId) {
+    const skillSounds = {
+        shieldBash: "knightSkill1", swordWave: "knightSkill2", counter: "knightSkill2",
+        spinSlash: "knightSkill1", groundSmash: "knightSkill1", dashSlash: "ninjaSkill1",
+        poisonShuriken: "ninjaSkill2", smoke: "ninjaSkill2", shurikenRain: "ninjaSkill2",
+        shadowStep: "ninjaSkill1", tripleStrike: "ninjaSkill1", bigFireball: "wizardSkill1",
+        barrier: "wizardSkill2", ice: "wizardSkill1", teleport: "wizardSkill2",
+        meteor: "wizardSkill1", magicArrow: "wizardSkill1", emp: "robotSkill1",
+        missile: "robotSkill2", rocketPunch: "robotSkill2", laser: "robotSkill2",
+        armor: "robotSkill2", drone: "robotSkill2"
+    };
+    const soundKey = skillSounds[skillId];
+    if (soundKey) playGameSound(soundKey);
 }
 
 
@@ -4468,9 +4388,10 @@ function useSkill(
         "1";
     
     
-        playCharacterSkillSound(
-        selectedCharacter,
-        number
+        const selectedSkillId = selectedSkillLoadout[number];
+
+    playCharacterSkillSound(
+        selectedSkillId
     );
     socket.emit(
 
@@ -4498,9 +4419,6 @@ function useSkill(
         number === 1
             ? "skill1Cooldown"
             : "skill2Cooldown";
-
-    const selectedSkillId =
-        selectedSkillLoadout[number];
 
     const selectedSkill =
         (characterSkillPool[selectedCharacter] || [])
@@ -5535,9 +5453,29 @@ function showNewSkillEffect(p, data) {
     else if (skillId === "rocketPunch") ring(100,"👊","#ff5d5d");
     else if (skillId === "laser") ring(100,"⚡","#66eaff");
     else if (skillId === "drone") ring(100,"🤖","#aab5c5");
+    else if (skillId === "counter") ring(100,"↩️","#ffd45a");
     else return false;
     return true;
 }
+
+socket.on("laserEffect", data => {
+    const p = players[data.playerId];
+    if (!p) return;
+    const cx = p.x + 27.5, cy = p.y + 27.5;
+    const angle = Math.atan2(data.direction.y, data.direction.x);
+    const beam = createVFX("skill-vfx laser-beam", cx + Math.cos(angle) * (data.range / 2), cy + Math.sin(angle) * (data.range / 2), data.range, 8);
+    beam.style.transformOrigin = "center center";
+    beam.style.transform = `rotate(${angle}rad)`;
+    beam.style.background = "linear-gradient(90deg, rgba(255,255,255,.95), rgba(102,234,255,.9), rgba(255,255,255,.1))";
+    beam.style.boxShadow = "0 0 10px #66eaff, 0 0 24px #66eaff";
+    beam.animate([{opacity:0,transform:`rotate(${angle}rad) scaleX(.2)`},{opacity:1,transform:`rotate(${angle}rad) scaleX(1)`},{opacity:0,transform:`rotate(${angle}rad) scaleX(1)`}],{duration:180,easing:"ease-out"});
+    setTimeout(() => beam.remove(), 220);
+});
+
+socket.on("counterEffect", data => {
+    const p = players[data.playerId];
+    if (p) showNewSkillEffect(p, {skillId:"counter"});
+});
 
 socket.on(
     "skillEffect",
