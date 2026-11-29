@@ -4,25 +4,25 @@
 
 <head>
 
-    <meta charset="UTF-8">
+    <meta charset="UTF-8">
 
-    <meta
+    <meta
 
-        name="viewport"
+        name="viewport"
 
-        content="width=device-width, initial-scale=1.0"
+        content="width=device-width, initial-scale=1.0"
 
-    >
+    >
 
-    <title>Online Arena</title>
+    <title>Online Arena</title>
 
-    <link
+    <link
 
-        rel="stylesheet"
+        rel="stylesheet"
 
-        href="style.css"
+        href="style.css"
 
-    >
+    >
 
 </head>
 
@@ -30,687 +30,687 @@
 
 <!-- ==============================
 
-     시작 화면
+     시작 화면
 
 ============================== -->
 
 <div id="startScreen">
 
-    <h1>⚔️ ONLINE ARENA</h1>
+    <h1>⚔️ ONLINE ARENA AAAA</h1>
 
-    <!-- ==============================
+    <!-- ==============================
 
-         로그인 / 회원가입
+         로그인 / 회원가입
 
-    ============================== -->
+    ============================== -->
 
-    <div id="authPanel">
+    <div id="authPanel">
 
-        <div id="loginPanel">
+        <div id="loginPanel">
 
-            <h2>로그인</h2>
+            <h2>로그인</h2>
 
-            <input
+            <input
 
-                id="usernameInput"
+                id="usernameInput"
 
-                type="text"
+                type="text"
 
-                maxlength="16"
+                maxlength="16"
 
-                placeholder="아이디"
+                placeholder="아이디"
 
-                autocomplete="username"
+                autocomplete="username"
 
-            >
+            >
 
-            <input
+            <input
 
-                id="passwordInput"
+                id="passwordInput"
 
-                type="password"
+                type="password"
 
-                maxlength="64"
+                maxlength="64"
 
-                placeholder="비밀번호"
+                placeholder="비밀번호"
 
-                autocomplete="current-password"
+                autocomplete="current-password"
 
-            >
+            >
 
-            <div class="auth-buttons">
+            <div class="auth-buttons">
 
-                <button id="loginButton">로그인</button>
+                <button id="loginButton">로그인</button>
 
-                <button id="registerButton">회원가입</button>
+                <button id="registerButton">회원가입</button>
 
-            </div>
+            </div>
 
-            <p id="authMessage"></p>
+            <p id="authMessage"></p>
 
-        </div>
+        </div>
 
-        <div id="accountPanel" style="display:none;">
+        <div id="accountPanel" style="display:none;">
 
-            <div class="account-main">
+            <div class="account-main">
 
-                <div class="account-avatar">👤</div>
+                <div class="account-avatar">👤</div>
 
-                <div class="account-user">
+                <div class="account-user">
 
-                    <span class="account-label">PLAYER</span>
+                    <span class="account-label">PLAYER</span>
 
-                    <strong id="accountText">사용자</strong>
+                    <strong id="accountText">사용자</strong>
 
-                </div>
+                </div>
 
-            </div>
+            </div>
 
-            <div class="account-actions">
+            <div class="account-actions">
 
-                <button id="profileButton" type="button">프로필</button>
+                <button id="profileButton" type="button">프로필</button>
 
-                <button id="logoutButton" type="button">로그아웃</button>
+                <button id="logoutButton" type="button">로그아웃</button>
 
-            </div>
+            </div>
 
-        </div>
+        </div>
 
-        <div id="profilePanel" style="display:none;">
+        <div id="profilePanel" style="display:none;">
 
-            <div class="profile-header">
+            <div class="profile-header">
 
-                <div>
+                <div>
 
-                    <span class="profile-eyebrow">PLAYER PROFILE</span>
+                    <span class="profile-eyebrow">PLAYER PROFILE</span>
 
-                    <h2 id="profileUsername">사용자</h2>
+                    <h2 id="profileUsername">사용자</h2>
 
-                </div>
+                </div>
 
-                <button id="profileCloseButton" type="button">×</button>
+                <button id="profileCloseButton" type="button">×</button>
 
-            </div>
+            </div>
 
-            <div class="profile-stats">
+            <div class="profile-stats">
 
-                <div class="profile-stat">
+                <div class="profile-stat">
 
-                    <span>🏆 승리</span>
+                    <span>🏆 승리</span>
 
-                    <strong id="profileWins">0</strong>
+                    <strong id="profileWins">0</strong>
 
-                </div>
+                </div>
 
-                <div class="profile-stat">
+                <div class="profile-stat">
 
-                    <span>💀 패배</span>
+                    <span>💀 패배</span>
 
-                    <strong id="profileLosses">0</strong>
+                    <strong id="profileLosses">0</strong>
 
-                </div>
+                </div>
 
-                <div class="profile-stat">
+                <div class="profile-stat">
 
-                    <span>🎮 경기</span>
+                    <span>🎮 경기</span>
 
-                    <strong id="profileGames">0</strong>
+                    <strong id="profileGames">0</strong>
 
-                </div>
+                </div>
 
-                <div class="profile-stat">
+                <div class="profile-stat">
 
-                    <span>📊 승률</span>
+                    <span>📊 승률</span>
 
-                    <strong id="profileWinRate">0%</strong>
+                    <strong id="profileWinRate">0%</strong>
 
-                </div>
+                </div>
 
-            </div>
+            </div>
 
-            <div class="profile-summary" id="profileSummary">
+            <div class="profile-summary" id="profileSummary">
 
-                아직 전적이 없습니다. 첫 경기를 시작해보세요!
+                아직 전적이 없습니다. 첫 경기를 시작해보세요!
 
-            </div>
+            </div>
 
-        </div>
+        </div>
 
-    </div>
+    </div>
 
-    <!-- 방 만들기 / 참가하기 -->
+    <!-- 방 만들기 / 참가하기 -->
 
-    <div id="roomPanel">
+    <div id="roomPanel">
 
-        <input
+        <input
 
-            id="roomCodeInput"
+            id="roomCodeInput"
 
-            type="text"
+            type="text"
 
-            maxlength="6"
+            maxlength="6"
 
-            placeholder="방 코드"
+            placeholder="방 코드"
 
-        >
+        >
 
-        <button id="createRoomButton">
+        <button id="createRoomButton">
 
-            방 만들기
+            방 만들기
 
-        </button>
+        </button>
 
-        <button id="joinRoomButton">
+        <button id="joinRoomButton">
 
-            참가하기
+            참가하기
 
-        </button>
+        </button>
 
-    </div>
+    </div>
 
-    <!-- 방 정보 -->
+    <!-- 방 정보 -->
 
-    <div
+    <div
 
-        id="roomInfo"
+        id="roomInfo"
 
-        style="display:none;"
+        style="display:none;"
 
-    >
+    >
 
-        <p id="roomCodeText"></p>
+        <p id="roomCodeText"></p>
 
-        <p id="roomStatus">
+        <p id="roomStatus">
 
-            상대방을 기다리는 중...
+            상대방을 기다리는 중...
 
-        </p>
+        </p>
 
-        <button
+        <button
 
-            id="deleteRoomButton"
+            id="deleteRoomButton"
 
-            style="display:none;"
+            style="display:none;"
 
-        >
+        >
 
-            방 삭제
+            방 삭제
 
-        </button>
+        </button>
 
-    </div>
+    </div>
 
 <!-- 캐릭터 선택 -->
 
 <div
 
-    id="characterSelect"
+    id="characterSelect"
 
-    style="display:none;"
+    style="display:none;"
 
 >
 
-    <!-- ============================== -->
+    <!-- ============================== -->
 
-    <!-- 캐릭터 / 스킬 선택 -->
+    <!-- 캐릭터 / 스킬 선택 -->
 
-    <!-- ============================== -->
+    <!-- ============================== -->
 
-    <div
+    <div
 
-        id="characterDetail"
+        id="characterDetail"
 
-        class="character-detail"
+        class="character-detail"
 
-        style="display:block;"
+        style="display:block;"
 
-    >
+    >
 
-        <!-- 캐릭터 정보 -->
+        <!-- 캐릭터 정보 -->
 
-        <div class="loadout-character">
+        <div class="loadout-character">
 
-            <div
+            <div
 
-                id="detailIcon"
+                id="detailIcon"
 
-                class="loadout-character-icon"
+                class="loadout-character-icon"
 
-            >
+            >
 
-                ⚔️
+                ⚔️
 
-            </div>
+            </div>
 
-            <div>
+            <div>
 
-                <h3 id="detailName">
+                <h3 id="detailName">
 
-                    나이트
+                    나이트
 
-                </h3>
+                </h3>
 
-                <p id="detailDescription">
+                <p id="detailDescription">
 
-                    근접전에서 강력한 전투형 캐릭터
+                    근접전에서 강력한 전투형 캐릭터
 
-                </p>
+                </p>
 
-            </div>
+            </div>
 
-        </div>
+        </div>
 
-        <!-- 스킬 배치 -->
+        <!-- 스킬 배치 -->
 
-        <div class="skill-loadout">
+        <div class="skill-loadout">
 
-            <!-- Q -->
+            <!-- Q -->
 
-            <button
+            <button
 
-                id="skillSlotQ"
+                id="skillSlotQ"
 
-                class="skill-slot"
+                class="skill-slot"
 
-                type="button"
+                type="button"
 
-                data-slot="2"
+                data-slot="2"
 
-            >
+            >
 
-                <span class="skill-key">
+                <span class="skill-key">
 
-                    Q
+                    Q
 
-                </span>
+                </span>
 
-                <span
+                <span
 
-                    id="selectedSkillQ"
+                    id="selectedSkillQ"
 
-                    class="skill-slot-name"
+                    class="skill-slot-name"
 
-                >
+                >
 
-                    +
+                    +
 
-                </span>
+                </span>
 
-            </button>
+            </button>
 
-            <!-- 캐릭터 -->
+            <!-- 캐릭터 -->
 
-            <div
+            <div
 
-                id="characterPreviewButton"
+                id="characterPreviewButton"
 
-                class="loadout-center"
+                class="loadout-center"
 
-            >
+            >
 
-                <div
+                <div
 
-                    id="loadoutMainIcon"
+                    id="loadoutMainIcon"
 
-                    class="loadout-main-icon"
+                    class="loadout-main-icon"
 
-                >
+                >
 
-                    ⚔️
+                    ⚔️
 
-                </div>
+                </div>
 
-                <div
+                <div
 
-                    id="loadoutMainName"
+                    id="loadoutMainName"
 
-                    class="loadout-main-name"
+                    class="loadout-main-name"
 
-                >
+                >
 
-                    나이트
+                    나이트
 
-                </div>
+                </div>
 
-            </div>
+            </div>
 
-            <!-- E -->
+            <!-- E -->
 
-            <button
+            <button
 
-                id="skillSlotE"
+                id="skillSlotE"
 
-                class="skill-slot"
+                class="skill-slot"
 
-                type="button"
+                type="button"
 
-                data-slot="1"
+                data-slot="1"
 
-            >
+            >
 
-                <span class="skill-key">
+                <span class="skill-key">
 
-                    E
+                    E
 
-                </span>
+                </span>
 
-                <span
+                <span
 
-                    id="selectedSkillE"
+                    id="selectedSkillE"
 
-                    class="skill-slot-name"
+                    class="skill-slot-name"
 
-                >
+                >
 
-                    +
+                    +
 
-                </span>
+                </span>
 
-            </button>
+            </button>
 
-        </div>
+        </div>
 
-        <!-- 기본 공격 -->
+        <!-- 기본 공격 -->
 
-        <div class="basic-skill">
+        <div class="basic-skill">
 
-            <div class="basic-skill-key">
+            <div class="basic-skill-key">
 
-                F
+                F
 
-            </div>
+            </div>
 
-            <div>
+            <div>
 
-                <strong>
+                <strong>
 
-                    기본 공격
+                    기본 공격
 
-                </strong>
+                </strong>
 
-                <span id="detailBasicAttack">
+                <span id="detailBasicAttack">
 
-                    근접 검격
+                    근접 검격
 
-                </span>
+                </span>
 
-            </div>
+            </div>
 
-        </div>
+        </div>
 
-        <!-- 선택 가능한 스킬 -->
+        <!-- 선택 가능한 스킬 -->
 
-        <div
+        <div
 
-            id="skillPicker"
+            id="skillPicker"
 
-            class="skill-picker"
+            class="skill-picker"
 
-            style="display:none;"
+            style="display:none;"
 
-        >
+        >
 
-            <div class="skill-picker-header">
+            <div class="skill-picker-header">
 
-                <strong id="skillPickerTitle">
+                <strong id="skillPickerTitle">
 
-                    Q 스킬 선택
+                    Q 스킬 선택
 
-                </strong>
+                </strong>
 
-                <span id="skillCount">
+                <span id="skillCount">
 
-                    0 / 2
+                    0 / 2
 
-                </span>
+                </span>
 
-            </div>
+            </div>
 
-            <div
+            <div
 
-                id="skillOptionList"
+                id="skillOptionList"
 
-                class="skill-option-list"
+                class="skill-option-list"
 
-            >
+            >
 
-            </div>
+            </div>
 
-        </div>
+        </div>
 
-        <!-- 선택 상태 -->
+        <!-- 선택 상태 -->
 
-        <div
+        <div
 
-            id="skillSelectionStatus"
+            id="skillSelectionStatus"
 
-            class="skill-selection-status"
+            class="skill-selection-status"
 
-        >
+        >
 
-            스킬을 2개 선택하세요.
+            스킬을 2개 선택하세요.
 
-        </div>
+        </div>
 
-        <!-- 캐릭터 선택 버튼 -->
+        <!-- 캐릭터 선택 버튼 -->
 
-        <button
+        <button
 
-            id="selectCharacterButton"
+            id="selectCharacterButton"
 
-            type="button"
+            type="button"
 
-        >
+        >
 
-            이 캐릭터 선택
+            이 캐릭터 선택
 
-        </button>
+        </button>
 
-    </div>
+    </div>
 
-    <!-- ============================== -->
+    <!-- ============================== -->
 
-    <!-- 캐릭터 선택 팝업 -->
+    <!-- 캐릭터 선택 팝업 -->
 
-    <!-- ============================== -->
+    <!-- ============================== -->
 
-    <div
+    <div
 
-        id="characterPickerModal"
+        id="characterPickerModal"
 
-        class="character-picker-modal"
+        class="character-picker-modal"
 
-        style="display:none;"
+        style="display:none;"
 
-    >
+    >
 
-        <div class="character-picker-box">
+        <div class="character-picker-box">
 
-            <div class="character-picker-header">
+            <div class="character-picker-header">
 
-                <div>
+                <div>
 
-                    <span class="character-picker-label">
+                    <span class="character-picker-label">
 
-                        CHARACTER SELECT
+                        CHARACTER SELECT
 
-                    </span>
+                    </span>
 
-                    <h2>
+                    <h2>
 
-                        캐릭터 선택
+                        캐릭터 선택
 
-                    </h2>
+                    </h2>
 
-                </div>
+                </div>
 
-                <button
+                <button
 
-                    id="characterPickerClose"
+                    id="characterPickerClose"
 
-                    type="button"
+                    type="button"
 
-                >
+                >
 
-                    ×
+                    ×
 
-                </button>
+                </button>
 
-            </div>
+            </div>
 
-            <!-- 캐릭터 목록 -->
+            <!-- 캐릭터 목록 -->
 
-            <div class="character-list">
+            <div class="character-list">
 
-                <!-- 나이트 -->
+                <!-- 나이트 -->
 
-                <div
+                <div
 
-                    class="character-card selected"
+                    class="character-card selected"
 
-                    data-character="knight"
+                    data-character="knight"
 
-                >
+                >
 
-                    <div class="character-icon">
+                    <div class="character-icon">
 
-                        ⚔️
+                        ⚔️
 
-                    </div>
+                    </div>
 
-                    <h3>
+                    <h3>
 
-                        나이트
+                        나이트
 
-                    </h3>
+                    </h3>
 
-                    <p>
+                    <p>
 
-                        근접 공격 / 방패
+                        근접 공격 / 방패
 
-                    </p>
+                    </p>
 
-                </div>
+                </div>
 
-                <!-- 닌자 -->
+                <!-- 닌자 -->
 
-                <div
+                <div
 
-                    class="character-card"
+                    class="character-card"
 
-                    data-character="ninja"
+                    data-character="ninja"
 
-                >
+                >
 
-                    <div class="character-icon">
+                    <div class="character-icon">
 
-                        🥷
+                        🥷
 
-                    </div>
+                    </div>
 
-                    <h3>
+                    <h3>
 
-                        닌자
+                        닌자
 
-                    </h3>
+                    </h3>
 
-                    <p>
+                    <p>
 
-                        수리검 / 대시
+                        수리검 / 대시
 
-                    </p>
+                    </p>
 
-                </div>
+                </div>
 
-                <!-- 마법사 -->
+                <!-- 마법사 -->
 
-                <div
+                <div
 
-                    class="character-card"
+                    class="character-card"
 
-                    data-character="wizard"
+                    data-character="wizard"
 
-                >
+                >
 
-                    <div class="character-icon">
+                    <div class="character-icon">
 
-                        🧙
+                        🧙
 
-                    </div>
+                    </div>
 
-                    <h3>
+                    <h3>
 
-                        마법사
+                        마법사
 
-                    </h3>
+                    </h3>
 
-                    <p>
+                    <p>
 
-                        파이어볼 / 방어막
+                        파이어볼 / 방어막
 
-                    </p>
+                    </p>
 
-                </div>
+                </div>
 
-                <!-- 로봇 -->
+                <!-- 로봇 -->
 
-                <div
+                <div
 
-                    class="character-card"
+                    class="character-card"
 
-                    data-character="robot"
+                    data-character="robot"
 
-                >
+                >
 
-                    <div class="character-icon">
+                    <div class="character-icon">
 
-                        🤖
+                        🤖
 
-                    </div>
+                    </div>
 
-                    <h3>
+                    <h3>
 
-                        로봇
+                        로봇
 
-                    </h3>
+                    </h3>
 
-                    <p>
+                    <p>
 
-                        EMP / 미사일
+                        EMP / 미사일
 
-                    </p>
+                    </p>
 
-                </div>
+                </div>
 
-            </div>
+            </div>
 
-        </div>
+        </div>
 
-    </div>
+    </div>
 
-    <!-- 선택한 캐릭터 -->
+    <!-- 선택한 캐릭터 -->
 
-    <div class="selected-character">
+    <div class="selected-character">
 
-        선택한 캐릭터:
+        선택한 캐릭터:
 
-        <strong id="selectedCharacter">
+        <strong id="selectedCharacter">
 
-            나이트
+            나이트
 
-        </strong>
+        </strong>
 
-    </div>
+    </div>
 
-    <!-- 준비 버튼 -->
+    <!-- 준비 버튼 -->
 
-    <button id="readyButton">
+    <button id="readyButton">
 
-        준비
+        준비
 
-    </button>
+    </button>
 
-    <p id="readyStatus"></p>
+    <p id="readyStatus"></p>
 
 </div>
 
@@ -718,315 +718,315 @@
 
 <!-- ==============================
 
-     게임 화면
+     게임 화면
 
 ============================== -->
 
 <div
 
-    id="gameScreen"
+    id="gameScreen"
 
-    style="display:none;"
+    style="display:none;"
 
 >
 
-    <!-- 상단 -->
+    <!-- 상단 -->
 
-    <div class="top-bar">
+    <div class="top-bar">
 
-        <!-- 플레이어 정보 -->
+        <!-- 플레이어 정보 -->
 
-        <div class="player-info">
+        <div class="player-info">
 
-            <div id="playerName">
+            <div id="playerName">
 
-                🔵 나이트
+                🔵 나이트
 
-            </div>
+            </div>
 
-            <div class="hp-container">
+            <div class="hp-container">
 
-                <div id="hpBar"></div>
+                <div id="hpBar"></div>
 
-            </div>
+            </div>
 
-            <div id="hpText">
+            <div id="hpText">
 
-                HP: 100 / 100
+                HP: 100 / 100
 
-            </div>
+            </div>
 
-        </div>
+        </div>
 
-        <!-- 조작법 -->
+        <!-- 조작법 -->
 
-        <div class="controls">
+        <div class="controls">
 
-            <span>
+            <span>
 
-                WASD 이동
+                WASD 이동
 
-            </span>
+            </span>
 
-            <span>
+            <span>
 
-                마우스 핑
+                마우스 핑
 
-            </span>
+            </span>
 
-            <span>
+            <span>
 
-                F 기본 공격
+                F 기본 공격
 
-            </span>
+            </span>
 
-            <span>
+            <span>
 
-                E 스킬 1
+                E 스킬 1
 
-            </span>
+            </span>
 
-            <span>
+            <span>
 
-                Q 스킬 2
+                Q 스킬 2
 
-            </span>
+            </span>
 
-        </div>
+        </div>
 
-    </div>
+    </div>
 
-    <!-- ==============================
+    <!-- ==============================
 
-         게임 영역
+         게임 영역
 
-    ============================== -->
+    ============================== -->
 
-    <div id="gameArea">
+    <div id="gameArea">
 
-        <!-- 공격 범위 -->
+        <!-- 공격 범위 -->
 
-        <div id="rangeIndicator"></div>
+        <div id="rangeIndicator"></div>
 
-        <!-- 조준선 -->
+        <!-- 조준선 -->
 
-        <div id="aimLine"></div>
+        <div id="aimLine"></div>
 
-        <!-- 핑 -->
+        <!-- 핑 -->
 
-        <div id="ping"></div>
+        <div id="ping"></div>
 
-        <!-- 내 플레이어 -->
+        <!-- 내 플레이어 -->
 
-        <div id="player">
+        <div id="player">
 
-            ⚔️
+            ⚔️
 
-        </div>
+        </div>
 
-        <!-- 상대 플레이어 -->
+        <!-- 상대 플레이어 -->
 
-        <div
+        <div
 
-            id="enemy"
+            id="enemy"
 
-            class="enemy-player"
+            class="enemy-player"
 
-            style="display:none;"
+            style="display:none;"
 
-        >
+        >
 
-            ⚔️
+            ⚔️
 
-        </div>
+        </div>
 
-        <!-- 공격 효과 -->
+        <!-- 공격 효과 -->
 
-        <div id="attackEffect"></div>
+        <div id="attackEffect"></div>
 
-        <!-- 스킬 효과 -->
+        <!-- 스킬 효과 -->
 
-        <div id="skillEffect"></div>
+        <div id="skillEffect"></div>
 
-    </div>
+    </div>
 
-    <!-- ==============================
+    <!-- ==============================
 
-         탄창
+         탄창
 
-    ============================== -->
+    ============================== -->
 
-    <div id="ammoPanel">
+    <div id="ammoPanel">
 
-        <span>
+        <span>
 
-            탄창
+            탄창
 
-        </span>
+        </span>
 
-        <div id="ammoBarContainer">
+        <div id="ammoBarContainer">
 
-            <div id="ammoBar"></div>
+            <div id="ammoBar"></div>
 
-        </div>
+        </div>
 
-        <span id="ammoText">
+        <span id="ammoText">
 
-            8 / 8
+            8 / 8
 
-        </span>
+        </span>
 
-    </div>
+    </div>
 
-    <!-- ==============================
+    <!-- ==============================
 
-         스킬 패널
+         스킬 패널
 
-    ============================== -->
+    ============================== -->
 
-    <div class="bottom-panel">
+    <div class="bottom-panel">
 
-        <!-- 기본 공격 -->
+        <!-- 기본 공격 -->
 
-        <div class="skill">
+        <div class="skill">
 
-            <span>
+            <span>
 
-                F
+                F
 
-            </span>
+            </span>
 
-            <div>
+            <div>
 
-                <strong id="normalAttackText">
+                <strong id="normalAttackText">
 
-                    근접 검격
+                    근접 검격
 
-                </strong>
+                </strong>
 
-                <small>
+                <small>
 
-                    기본 공격
+                    기본 공격
 
-                </small>
+                </small>
 
-            </div>
+            </div>
 
-        </div>
+        </div>
 
-        <!-- 스킬 1 -->
+        <!-- 스킬 1 -->
 
-        <div class="skill">
+        <div class="skill">
 
-            <span>
+            <span>
 
-                E
+                E
 
-            </span>
+            </span>
 
-            <div>
+            <div>
 
-                <strong id="skill1Name">
+                <strong id="skill1Name">
 
-                    방패 강타
+                    방패 강타
 
-                </strong>
+                </strong>
 
-                <small id="skill1Cooldown">
+                <small id="skill1Cooldown">
 
-                    준비
+                    준비
 
-                </small>
+                </small>
 
-            </div>
+            </div>
 
-        </div>
+        </div>
 
-        <!-- 스킬 2 -->
+        <!-- 스킬 2 -->
 
-        <div class="skill">
+        <div class="skill">
 
-            <span>
+            <span>
 
-                Q
+                Q
 
-            </span>
+            </span>
 
-            <div>
+            <div>
 
-                <strong id="skill2Name">
+                <strong id="skill2Name">
 
-                    검의 충격파
+                    검의 충격파
 
-                </strong>
+                </strong>
 
-                <small id="skill2Cooldown">
+                <small id="skill2Cooldown">
 
-                    준비
+                    준비
 
-                </small>
+                </small>
 
-            </div>
+            </div>
 
-        </div>
+        </div>
 
-    </div>
+    </div>
 
-    <!-- 메시지 -->
+    <!-- 메시지 -->
 
-    <div id="message"></div>
+    <div id="message"></div>
 
-    <!-- 방으로 돌아가기 -->
+    <!-- 방으로 돌아가기 -->
 
-    <button id="menuButton">
+    <button id="menuButton">
 
-        방으로 돌아가기
+        방으로 돌아가기
 
-    </button>
+    </button>
 
-    <!-- ==============================
+    <!-- ==============================
 
-        게임 결과 화면
+        게임 결과 화면
 
-    ============================== -->
+    ============================== -->
 
-    <div id="resultOverlay" style="display:none;">
+    <div id="resultOverlay" style="display:none;">
 
-        <div id="resultBox">
+        <div id="resultBox">
 
-            <div id="resultIcon">
+            <div id="resultIcon">
 
-            🏆
+            🏆
 
-            </div>
+            </div>
 
-            <h2 id="resultTitle">
+            <h2 id="resultTitle">
 
-                VICTORY
+                VICTORY
 
-            </h2>
+            </h2>
 
-            <p id="resultSubtitle">
+            <p id="resultSubtitle">
 
-                승리했습니다!
+                승리했습니다!
 
-            </p>
+            </p>
 
-            <div id="resultCharacter">
+            <div id="resultCharacter">
 
-                ⚔️ 나이트
+                ⚔️ 나이트
 
-            </div>
+            </div>
 
-            <button id="resultButton">
+            <button id="resultButton">
 
-                방으로 돌아가기
+                방으로 돌아가기
 
-            </button>
+            </button>
 
-        </div>
+        </div>
 
-    </div>
+    </div>
 
 </div>
 
