@@ -1,33 +1,42 @@
 <!DOCTYPE html>
 
 <html lang="ko">
+
 <head>
 
-    <meta charset="utf-8"/>
+    <meta charset="UTF-8">
 
-    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <meta
 
-    <title>ONLINE ARENA — 2P BATTLE</title>
+        name="viewport"
 
-    <link href="style.css" rel="stylesheet"/>
+        content="width=device-width, initial-scale=1.0"
+
+    >
+
+    <title>Online Arena</title>
+
+    <link
+
+        rel="stylesheet"
+
+        href="style.css"
+
+    >
+
 </head>
+
 <body>
+
 <!-- ==============================
 
      시작 화면
 
 ============================== -->
+
 <div id="startScreen">
 
-    <div class="hero-eyebrow">ONLINE COMBAT SYSTEM // 2 PLAYERS</div>
-<h1><span class="title-mark">⚔</span> ONLINE <span>ARENA</span></h1>
-<p class="hero-subtitle">CHOOSE YOUR FIGHTER · BUILD YOUR LOADOUT · ENTER THE ARENA</p>
-<div class="hero-status">
-<span class="status-dot"></span>
-<span>SERVER ONLINE</span>
-<span class="status-divider">/</span>
-<span>RANKED-STYLE BATTLE</span>
-</div>
+    <h1>⚔️ ONLINE ARENA</h1>
 
     <!-- ==============================
 
@@ -35,27 +44,39 @@
 
     ============================== -->
 
-    
-
-    <!-- 방 만들기 / 참가하기 -->
-
-    
-
-
-    <!-- 방 정보 -->
-
-    
-<!-- 캐릭터 선택 -->
-
-<div class="start-layout"><div id="authPanel">
+    <div id="authPanel">
 
         <div id="loginPanel">
 
             <h2>로그인</h2>
 
-            <input autocomplete="username" id="usernameInput" maxlength="16" placeholder="아이디" type="text"/>
+            <input
 
-            <input autocomplete="current-password" id="passwordInput" maxlength="64" placeholder="비밀번호" type="password"/>
+                id="usernameInput"
+
+                type="text"
+
+                maxlength="16"
+
+                placeholder="아이디"
+
+                autocomplete="username"
+
+            >
+
+            <input
+
+                id="passwordInput"
+
+                type="password"
+
+                maxlength="64"
+
+                placeholder="비밀번호"
+
+                autocomplete="current-password"
+
+            >
 
             <div class="auth-buttons">
 
@@ -155,9 +176,23 @@
 
         </div>
 
-    </div><div class="section-label">MATCHMAKING</div><div id="roomPanel">
+    </div>
 
-        <input id="roomCodeInput" maxlength="6" placeholder="방 코드" type="text"/>
+    <!-- 방 만들기 / 참가하기 -->
+
+    <div id="roomPanel">
+
+        <input
+
+            id="roomCodeInput"
+
+            type="text"
+
+            maxlength="6"
+
+            placeholder="방 코드"
+
+        >
 
         <button id="createRoomButton">
 
@@ -171,7 +206,17 @@
 
         </button>
 
-    </div><div id="roomInfo" style="display:none;">
+    </div>
+
+    <!-- 방 정보 -->
+
+    <div
+
+        id="roomInfo"
+
+        style="display:none;"
+
+    >
 
         <p id="roomCodeText"></p>
 
@@ -181,13 +226,29 @@
 
         </p>
 
-        <button id="deleteRoomButton" style="display:none;">
+        <button
+
+            id="deleteRoomButton"
+
+            style="display:none;"
+
+        >
 
             방 삭제
 
         </button>
 
-    </div><div id="characterSelect" style="display:none;">
+    </div>
+
+<!-- 캐릭터 선택 -->
+
+<div
+
+    id="characterSelect"
+
+    style="display:none;"
+
+>
 
     <!-- ============================== -->
 
@@ -195,13 +256,27 @@
 
     <!-- ============================== -->
 
-    <div class="character-detail" id="characterDetail" style="display:block;">
+    <div
+
+        id="characterDetail"
+
+        class="character-detail"
+
+        style="display:block;"
+
+    >
 
         <!-- 캐릭터 정보 -->
 
         <div class="loadout-character">
 
-            <div class="loadout-character-icon" id="detailIcon">
+            <div
+
+                id="detailIcon"
+
+                class="loadout-character-icon"
+
+            >
 
                 ⚔️
 
@@ -231,7 +306,17 @@
 
             <!-- Q -->
 
-            <button class="skill-slot" data-slot="2" id="skillSlotQ" type="button">
+            <button
+
+                id="skillSlotQ"
+
+                class="skill-slot"
+
+                type="button"
+
+                data-slot="2"
+
+            >
 
                 <span class="skill-key">
 
@@ -239,7 +324,13 @@
 
                 </span>
 
-                <span class="skill-slot-name" id="selectedSkillQ">
+                <span
+
+                    id="selectedSkillQ"
+
+                    class="skill-slot-name"
+
+                >
 
                     +
 
@@ -249,15 +340,33 @@
 
             <!-- 캐릭터 -->
 
-            <div class="loadout-center" id="characterPreviewButton">
+            <div
 
-                <div class="loadout-main-icon" id="loadoutMainIcon">
+                id="characterPreviewButton"
+
+                class="loadout-center"
+
+            >
+
+                <div
+
+                    id="loadoutMainIcon"
+
+                    class="loadout-main-icon"
+
+                >
 
                     ⚔️
 
                 </div>
 
-                <div class="loadout-main-name" id="loadoutMainName">
+                <div
+
+                    id="loadoutMainName"
+
+                    class="loadout-main-name"
+
+                >
 
                     나이트
 
@@ -267,7 +376,17 @@
 
             <!-- E -->
 
-            <button class="skill-slot" data-slot="1" id="skillSlotE" type="button">
+            <button
+
+                id="skillSlotE"
+
+                class="skill-slot"
+
+                type="button"
+
+                data-slot="1"
+
+            >
 
                 <span class="skill-key">
 
@@ -275,7 +394,13 @@
 
                 </span>
 
-                <span class="skill-slot-name" id="selectedSkillE">
+                <span
+
+                    id="selectedSkillE"
+
+                    class="skill-slot-name"
+
+                >
 
                     +
 
@@ -315,7 +440,15 @@
 
         <!-- 선택 가능한 스킬 -->
 
-        <div class="skill-picker" id="skillPicker" style="display:none;">
+        <div
+
+            id="skillPicker"
+
+            class="skill-picker"
+
+            style="display:none;"
+
+        >
 
             <div class="skill-picker-header">
 
@@ -333,7 +466,13 @@
 
             </div>
 
-            <div class="skill-option-list" id="skillOptionList">
+            <div
+
+                id="skillOptionList"
+
+                class="skill-option-list"
+
+            >
 
             </div>
 
@@ -341,7 +480,13 @@
 
         <!-- 선택 상태 -->
 
-        <div class="skill-selection-status" id="skillSelectionStatus">
+        <div
+
+            id="skillSelectionStatus"
+
+            class="skill-selection-status"
+
+        >
 
             스킬을 2개 선택하세요.
 
@@ -349,7 +494,13 @@
 
         <!-- 캐릭터 선택 버튼 -->
 
-        <button id="selectCharacterButton" type="button">
+        <button
+
+            id="selectCharacterButton"
+
+            type="button"
+
+        >
 
             이 캐릭터 선택
 
@@ -363,7 +514,15 @@
 
     <!-- ============================== -->
 
-    <div class="character-picker-modal" id="characterPickerModal" style="display:none;">
+    <div
+
+        id="characterPickerModal"
+
+        class="character-picker-modal"
+
+        style="display:none;"
+
+    >
 
         <div class="character-picker-box">
 
@@ -385,7 +544,13 @@
 
                 </div>
 
-                <button id="characterPickerClose" type="button">
+                <button
+
+                    id="characterPickerClose"
+
+                    type="button"
+
+                >
 
                     ×
 
@@ -399,7 +564,13 @@
 
                 <!-- 나이트 -->
 
-                <div class="character-card selected" data-character="knight">
+                <div
+
+                    class="character-card selected"
+
+                    data-character="knight"
+
+                >
 
                     <div class="character-icon">
 
@@ -413,13 +584,23 @@
 
                     </h3>
 
-                    <p>근접 전투</p>
+                    <p>
+
+                        근접 공격 / 방패
+
+                    </p>
 
                 </div>
 
                 <!-- 닌자 -->
 
-                <div class="character-card" data-character="ninja">
+                <div
+
+                    class="character-card"
+
+                    data-character="ninja"
+
+                >
 
                     <div class="character-icon">
 
@@ -433,13 +614,23 @@
 
                     </h3>
 
-                    <p>기동 / 암살</p>
+                    <p>
+
+                        수리검 / 대시
+
+                    </p>
 
                 </div>
 
                 <!-- 마법사 -->
 
-                <div class="character-card" data-character="wizard">
+                <div
+
+                    class="character-card"
+
+                    data-character="wizard"
+
+                >
 
                     <div class="character-icon">
 
@@ -453,13 +644,23 @@
 
                     </h3>
 
-                    <p>원거리 마법</p>
+                    <p>
+
+                        파이어볼 / 방어막
+
+                    </p>
 
                 </div>
 
                 <!-- 로봇 -->
 
-                <div class="character-card" data-character="robot">
+                <div
+
+                    class="character-card"
+
+                    data-character="robot"
+
+                >
 
                     <div class="character-icon">
 
@@ -473,7 +674,11 @@
 
                     </h3>
 
-                    <p>중장 화력</p>
+                    <p>
+
+                        EMP / 미사일
+
+                    </p>
 
                 </div>
 
@@ -506,30 +711,28 @@
     </button>
 
     <p id="readyStatus"></p>
-</div></div></div>
+
+</div>
+
+</div>
+
 <!-- ==============================
 
      게임 화면
 
 ============================== -->
-<div id="gameScreen" style="display:none;">
+
+<div
+
+    id="gameScreen"
+
+    style="display:none;"
+
+>
 
     <!-- 상단 -->
 
-    <div class="battle-header">
-<div class="battle-brand">
-<span class="battle-brand-mark">⚔</span>
-<div>
-<span class="battle-eyebrow">LIVE MATCH</span>
-<strong>ONLINE ARENA</strong>
-</div>
-</div>
-<div class="battle-status">
-<span class="status-dot"></span>
-<span>COMBAT ACTIVE</span>
-</div>
-</div>
-<div class="top-bar">
+    <div class="top-bar">
 
         <!-- 플레이어 정보 -->
 
@@ -623,7 +826,15 @@
 
         <!-- 상대 플레이어 -->
 
-        <div class="enemy-player" id="enemy" style="display:none;">
+        <div
+
+            id="enemy"
+
+            class="enemy-player"
+
+            style="display:none;"
+
+        >
 
             ⚔️
 
@@ -763,11 +974,7 @@
 
     <!-- 메시지 -->
 
-    <div class="combat-tip">
-<span>●</span>
-        F 기본 공격 · E/Q 선택 스킬 · WASD 이동 · 마우스 핑
-    </div>
-<div id="message"></div>
+    <div id="message"></div>
 
     <!-- 방으로 돌아가기 -->
 
@@ -820,8 +1027,13 @@
         </div>
 
     </div>
+
 </div>
+
 <script src="/socket.io/socket.io.js"></script>
+
 <script src="game.js"></script>
+
 </body>
+
 </html>
