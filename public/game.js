@@ -215,6 +215,7 @@ const gameSounds = {
     // ==========================
     // 플레이어
     // ==========================
+    playerClick: "sounds/Player_click.flac",
 
     playerHit:
         "sounds/Player_hit.wav",
@@ -260,6 +261,35 @@ function playGameSound(
             // 브라우저가 오디오 재생을
             // 차단한 경우 무시
         });
+    // ==========================================
+    // 모든 버튼 클릭 사운드
+    // ==========================================
+
+    document.addEventListener("click", (event) => {
+        const button = event.target.closest("button");
+
+        if (!button) return;
+
+        // 비활성화된 버튼은 소리 재생하지 않음
+        if (button.disabled) return;
+
+        playGameSound("playerClick");
+    }, true);
+    // ==========================================
+    // 플레이어 UI 클릭 사운드
+    // ==========================================
+
+    document.addEventListener("click", (event) => {
+        const target = event.target.closest(
+            "button, .character-card, .characterPreviewButton, .skill-option"
+        );
+
+        if (!target) return;
+
+        if (target.disabled) return;
+
+        playGameSound("playerClick");
+    }, true);
 
 }
 function playVictorySound() {
