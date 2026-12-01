@@ -261,6 +261,10 @@ function playGameSound(
             // 브라우저가 오디오 재생을
             // 차단한 경우 무시
         });
+    
+    
+
+}
     // ==========================================
     // 모든 버튼 클릭 사운드
     // ==========================================
@@ -290,8 +294,6 @@ function playGameSound(
 
         playGameSound("playerClick");
     }, true);
-
-}
 function playVictorySound() {
 
     playGameSound(
