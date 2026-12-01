@@ -5217,17 +5217,64 @@ function renderProjectiles(
             "fireball"
         ) {
 
-            element.textContent =
-                "🔥";
+            // ==============================
+            // 외부 Fire Slash VFX
+            // ==============================
 
-            element.style.fontSize =
-                "25px";
+            element.textContent = "";
+
+            element.style.background = "transparent";
+            element.style.border = "none";
+            element.style.borderRadius = "0";
+
+            element.style.width = "70px";
+            element.style.height = "70px";
+
+            element.style.backgroundSize = "contain";
+            element.style.backgroundPosition = "center";
+            element.style.backgroundRepeat = "no-repeat";
 
             element.style.filter =
-                "drop-shadow(0 0 8px #ff7b22)";
+                "drop-shadow(0 0 8px rgba(255,100,0,0.8))";
 
-            element.style.textShadow =
-                "0 0 15px #ff6a00";
+            // 처음 생성됐을 때만 애니메이션 시작
+            if (!element.dataset.vfxStarted) {
+
+                element.dataset.vfxStarted = "1";
+
+                let frame = 1;
+
+                const totalFrames = 12;
+
+                const frameDuration = 50;
+
+                const updateFrame = () => {
+
+                    if (!element.isConnected) {
+                return;
+                    }
+
+                    const frameNumber =
+                        String(frame).padStart(2, "0");
+
+                    element.style.backgroundImage =
+                        `url("./effects/fireball/Fire%20Slash_Frame_${frameNumber}%20(1).png")`;
+
+                    frame++;
+
+                    if (frame > totalFrames) {
+                        frame = 1;
+                    }
+                };
+
+                updateFrame();
+
+                element.vfxTimer =
+                    setInterval(
+                        updateFrame,
+                        frameDuration
+                    );
+            }
 
         }
 
@@ -5329,32 +5376,23 @@ function renderProjectiles(
 
 
             if (
+            !active.has(id)
+        ) {
 
-                !active.has(id)
+            const element =
+                projectiles[id];
 
-            ) {
-
-
-
-                projectiles[
-
-                    id
-
-                ].remove();
-
-
-
-
-
-                delete projectiles[
-
-                    id
-
-                ];
-
-
-
+            if (element.vfxTimer) {
+                clearInterval(element.vfxTimer);
+                element.vfxTimer = null;
             }
+
+            element.remove();
+
+            delete projectiles[id];
+
+            delete projectileRenderState[id];
+        }
 
 
 
