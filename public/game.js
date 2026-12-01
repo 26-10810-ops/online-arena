@@ -5472,116 +5472,1779 @@ socket.on(
 
 
 // ==============================
-// 스킬 효과
+// 스킬별 고급 VFX
 // ==============================
 
 function showNewSkillEffect(p, data) {
+
     const skillId = data.skillId;
+
     const cx = p.x + 27.5;
     const cy = p.y + 27.5;
 
-    const ring = (size, text, glow) => {
-        const v = createVFX("skill-custom", cx, cy, size, size);
-        v.textContent = text;
-        v.style.display = "flex";
-        v.style.alignItems = "center";
-        v.style.justifyContent = "center";
-        v.style.fontSize = `${Math.max(22, size * 0.45)}px`;
-        v.style.borderRadius = "50%";
-        v.style.background = "rgba(255,255,255,.08)";
-        v.style.boxShadow = `0 0 18px ${glow}, 0 0 40px ${glow}`;
-        v.animate([{transform:"scale(.2)",opacity:1},{transform:"scale(1.25)",opacity:.9},{transform:"scale(1.7)",opacity:0}],{duration:500,easing:"ease-out"});
-    };
+    // ------------------------------
+    // 공통 파티클
+    // ------------------------------
 
-    if (skillId === "shieldBash") ring(80,"🛡️","#ffd45a");
-    else if (skillId === "swordWave") ring(90,"⚔️","#7ddcff");
-    else if (skillId === "poisonShuriken") ring(80,"☠️","#39ff14");
-    else if (skillId === "bigFireball") ring(100,"🔥","#ff6a00");
-    else if (skillId === "emp") ring(120,"⚡","#65e7ff");
-    else if (skillId === "missile") ring(100,"🚀","#ff8a00");
-    else if (skillId === "swordBarrier") {
-        const barrier = createVFX("sword-barrier", cx, cy, 170, 170);
-        barrier.style.border = "3px solid rgba(255,220,90,.95)";
-        barrier.style.borderRadius = "50%";
-        barrier.style.boxShadow = "0 0 18px #ffd45a, 0 0 45px #ffb300, inset 0 0 25px rgba(255,220,90,.35)";
-        barrier.style.background = "radial-gradient(circle, rgba(255,220,90,.18), transparent 62%)";
-        barrier.animate([
-            { transform: "rotate(0deg) scale(.35)", opacity: 0 },
-            { transform: "rotate(120deg) scale(1)", opacity: 1 },
-            { transform: "rotate(240deg) scale(1.12)", opacity: .9 },
-            { transform: "rotate(360deg) scale(1.35)", opacity: 0 }
-        ], { duration: 700, easing: "ease-out" });
+    function particle(
+        color,
+        size = 6,
+        distance = 60,
+        duration = 500
+    ) {
 
-        for (let i = 0; i < 6; i++) {
-            const blade = createVFX("sword-barrier-blade", cx, cy, 8, 55);
-            blade.textContent = "⚔️";
-            blade.style.fontSize = "28px";
-            blade.style.display = "flex";
-            blade.style.alignItems = "center";
-            blade.style.justifyContent = "center";
-            blade.style.transformOrigin = "center 85px";
-            blade.style.transform = `rotate(${i * 60}deg) translateY(-45px)`;
-            blade.style.filter = "drop-shadow(0 0 8px #ffd45a)";
-            blade.animate([{opacity:0, transform:`rotate(${i * 60}deg) translateY(-45px) scale(.4)`},{opacity:1, transform:`rotate(${i * 60}deg) translateY(-45px) scale(1)`},{opacity:0, transform:`rotate(${i * 60 + 25}deg) translateY(-45px) scale(.3)`}],{duration:650,easing:"ease-out"});
-        }
-    }
-    else if (skillId === "groundSmash") ring(220,"💥","#ff9d3c");
-    else if (skillId === "bloodMoonSlash") {ring(110,"☾","#ff1744");
-
-    }
-    else if (skillId === "shurikenRain") ring(120,"✦","#7ddcff");
-    else if (skillId === "shadowStep") ring(80,"🌑","#9d7cff");
-    else if (skillId === "bomb") {
-        const bombFlash = createVFX("bomb-skill-flash", cx, cy, 100, 100);
-        bombFlash.textContent = "💣";
-        bombFlash.style.display = "flex";
-        bombFlash.style.alignItems = "center";
-        bombFlash.style.justifyContent = "center";
-        bombFlash.style.fontSize = "42px";
-        bombFlash.style.filter = "drop-shadow(0 0 12px #ff5a36)";
-        bombFlash.animate([{transform:"scale(.2) rotate(-25deg)",opacity:0},{transform:"scale(1.1) rotate(8deg)",opacity:1},{transform:"scale(1.5) rotate(0deg)",opacity:0}],{duration:450,easing:"ease-out"});
-    }
-    else if (skillId === "ice") {
-        const ice = createVFX("ice-freeze-impact", cx, cy, 120, 120);
-        ice.style.border = "3px solid rgba(150,245,255,.95)";
-        ice.style.borderRadius = "50%";
-        ice.style.background = "radial-gradient(circle, rgba(180,250,255,.42), rgba(80,190,255,.16) 45%, transparent 72%)";
-        ice.style.boxShadow = "0 0 20px #7de8ff, 0 0 50px #35cfff, inset 0 0 30px rgba(210,255,255,.7)";
-        ice.textContent = "❄️";
-        ice.style.display = "flex";
-        ice.style.alignItems = "center";
-        ice.style.justifyContent = "center";
-        ice.style.fontSize = "38px";
-        ice.animate([{transform:"scale(.15) rotate(-20deg)",opacity:0},{transform:"scale(1) rotate(0deg)",opacity:1},{transform:"scale(1.18) rotate(12deg)",opacity:0}],{duration:650,easing:"ease-out"});
-
-        for (let i = 0; i < 8; i++) {
-            const shard = createVFX("ice-shard", cx, cy, 10, 24);
-            shard.textContent = "✦";
-            shard.style.color = "#dfffff";
-            shard.style.fontSize = "18px";
-            shard.style.textShadow = "0 0 10px #7de8ff";
-            const a = (Math.PI * 2 * i) / 8;
-            const d = 35 + Math.random() * 25;
-            shard.animate([{transform:"translate(0,0) scale(.2)",opacity:1},{transform:`translate(${Math.cos(a)*d}px,${Math.sin(a)*d}px) scale(1)`,opacity:0}],{duration:550,easing:"ease-out"});
-        }
-    }
-    else if (skillId === "teleport") ring(90,"✨","#c58cff");
-    else if (skillId === "meteor") ring(150,"☄️","#ff6a22");
-    else if (skillId === "armor") ring(110,"🛡️","#8fa8c8");
-    else if (skillId === "rocketPunch") {
-
-        ring(
-            120,
-            "💥",
-            "#ff5d5d"
+        const el = createVFX(
+            "skill-particle",
+            cx,
+            cy,
+            size,
+            size
         );
 
+        el.style.background = color;
+        el.style.borderRadius = "50%";
+        el.style.boxShadow =
+            `0 0 8px ${color}, 0 0 16px ${color}`;
+
+        const angle =
+            Math.random() * Math.PI * 2;
+
+        const d =
+            distance * (0.5 + Math.random());
+
+        el.animate(
+            [
+                {
+                    transform: "translate(0,0) scale(1)",
+                    opacity: 1
+                },
+                {
+                    transform:
+                        `translate(
+                            ${Math.cos(angle) * d}px,
+                            ${Math.sin(angle) * d}px
+                        )
+                        scale(.1)`,
+                    opacity: 0
+                }
+            ],
+            {
+                duration:
+                    duration * (0.7 + Math.random() * 0.5),
+                easing: "cubic-bezier(.1,.7,.2,1)"
+            }
+        );
     }
-    else if (skillId === "laser") ring(100,"⚡","#66eaff");
-    else if (skillId === "drone") ring(100,"🤖","#aab5c5");
-    else if (skillId === "counter") ring(100,"↩️","#ffd45a");
-    else return false;
-    return true;
+
+
+    // ------------------------------
+    // 충격파
+    // ------------------------------
+
+    function shockwave(
+        color,
+        size,
+        duration = 500
+    ) {
+
+        const el = createVFX(
+            "skill-shockwave",
+            cx,
+            cy,
+            size,
+            size
+        );
+
+        el.style.border =
+            `3px solid ${color}`;
+
+        el.style.borderRadius = "50%";
+
+        el.style.boxShadow =
+            `0 0 15px ${color},
+             0 0 35px ${color},
+             inset 0 0 20px ${color}`;
+
+        el.animate(
+            [
+                {
+                    transform: "scale(.1)",
+                    opacity: 1
+                },
+                {
+                    transform: "scale(.8)",
+                    opacity: .9
+                },
+                {
+                    transform: "scale(1.5)",
+                    opacity: 0
+                }
+            ],
+            {
+                duration,
+                easing: "ease-out"
+            }
+        );
+    }
+
+
+    // ==================================================
+    // ⚔️ 나이트
+    // ==================================================
+
+    // ------------------------------
+    // 방패 강타
+    // ------------------------------
+
+    if (skillId === "shieldBash") {
+
+        const shield =
+            createVFX(
+                "shield-bash-main",
+                cx,
+                cy,
+                95,
+                95
+            );
+
+        shield.textContent = "🛡️";
+
+        shield.style.display = "flex";
+        shield.style.alignItems = "center";
+        shield.style.justifyContent = "center";
+        shield.style.fontSize = "58px";
+
+        shield.style.filter =
+            "drop-shadow(0 0 15px #ffd84d)";
+
+        shield.animate(
+            [
+                {
+                    transform:
+                        "scale(.2) rotate(-25deg)",
+                    opacity: 0
+                },
+                {
+                    transform:
+                        "scale(1.15) rotate(0deg)",
+                    opacity: 1
+                },
+                {
+                    transform:
+                        "scale(.8) rotate(10deg)",
+                    opacity: 0
+                }
+            ],
+            {
+                duration: 420,
+                easing: "cubic-bezier(.2,.8,.2,1)"
+            }
+        );
+
+        shockwave("#ffd84d", 120, 430);
+
+        shockwave("#fff1a8", 165, 560);
+
+        for (let i = 0; i < 14; i++) {
+            particle(
+                i % 2
+                    ? "#ffd84d"
+                    : "#fff1a8",
+                6,
+                75,
+                400
+            );
+        }
+
+        return true;
+    }
+
+
+    // ------------------------------
+    // 검의 충격파
+    // ------------------------------
+
+    if (skillId === "swordWave") {
+
+        const slash =
+            createVFX(
+                "sword-wave-slash",
+                cx,
+                cy,
+                180,
+                90
+            );
+
+        slash.style.borderTop =
+            "7px solid #dff9ff";
+
+        slash.style.borderRadius =
+            "50% 50% 0 0";
+
+        slash.style.transformOrigin =
+            "center";
+
+        slash.style.boxShadow =
+            "0 0 15px #62caff, 0 0 35px #ffffff";
+
+        slash.animate(
+            [
+                {
+                    transform:
+                        "rotate(-35deg) scaleX(.1)",
+                    opacity: 0
+                },
+                {
+                    transform:
+                        "rotate(-10deg) scaleX(1)",
+                    opacity: 1
+                },
+                {
+                    transform:
+                        "rotate(15deg) scaleX(1.5)",
+                    opacity: 0
+                }
+            ],
+            {
+                duration: 480,
+                easing: "ease-out"
+            }
+        );
+
+        for (let i = 0; i < 3; i++) {
+
+            const line =
+                createVFX(
+                    "sword-wave-line",
+                    cx,
+                    cy + (i - 1) * 15,
+                    150,
+                    4
+                );
+
+            line.style.background =
+                "#9beaff";
+
+            line.style.boxShadow =
+                "0 0 10px #62caff";
+
+            line.animate(
+                [
+                    {
+                        transform:
+                            "translateX(-50px) scaleX(.1)",
+                        opacity: 0
+                    },
+                    {
+                        transform:
+                            "translateX(0) scaleX(1)",
+                        opacity: 1
+                    },
+                    {
+                        transform:
+                            "translateX(70px) scaleX(.2)",
+                        opacity: 0
+                    }
+                ],
+                {
+                    duration: 380 + i * 70,
+                    easing: "ease-out"
+                }
+            );
+        }
+
+        return true;
+    }
+
+
+    // ------------------------------
+    // 돌진 베기
+    // ------------------------------
+
+    if (skillId === "dashSlash") {
+
+        for (let i = 0; i < 4; i++) {
+
+            const slash =
+                createVFX(
+                    "dash-slash-trail",
+                    cx - i * 15,
+                    cy,
+                    100,
+                    35
+                );
+
+            slash.style.borderTop =
+                "5px solid #ffffff";
+
+            slash.style.borderRadius =
+                "50%";
+
+            slash.style.boxShadow =
+                "0 0 12px #e8f7ff";
+
+            slash.animate(
+                [
+                    {
+                        transform:
+                            "translateX(-20px) rotate(-20deg)",
+                        opacity: 0
+                    },
+                    {
+                        transform:
+                            "translateX(20px) rotate(-20deg)",
+                        opacity: .9
+                    },
+                    {
+                        transform:
+                            "translateX(60px) rotate(-20deg)",
+                        opacity: 0
+                    }
+                ],
+                {
+                    duration: 280 + i * 60
+                }
+            );
+        }
+
+        return true;
+    }
+
+
+    // ------------------------------
+    // 검의 결계
+    // ------------------------------
+
+    if (skillId === "swordBarrier") {
+
+        const circle =
+            createVFX(
+                "sword-barrier-core",
+                cx,
+                cy,
+                180,
+                180
+            );
+
+        circle.style.border =
+            "2px solid #ffd84d";
+
+        circle.style.borderRadius =
+            "50%";
+
+        circle.style.boxShadow =
+            "0 0 20px #ffd84d, inset 0 0 35px #ffb300";
+
+        circle.animate(
+            [
+                {
+                    transform:
+                        "rotate(0deg) scale(.5)",
+                    opacity: 0
+                },
+                {
+                    transform:
+                        "rotate(180deg) scale(1)",
+                    opacity: 1
+                },
+                {
+                    transform:
+                        "rotate(360deg) scale(1.1)",
+                    opacity: 0
+                }
+            ],
+            {
+                duration: 850
+            }
+        );
+
+        for (let i = 0; i < 6; i++) {
+
+            const sword =
+                createVFX(
+                    "barrier-sword",
+                    cx,
+                    cy,
+                    24,
+                    80
+                );
+
+            sword.textContent = "⚔️";
+
+            sword.style.display = "flex";
+            sword.style.alignItems = "center";
+            sword.style.justifyContent = "center";
+            sword.style.fontSize = "28px";
+
+            const angle = i * 60;
+
+            sword.style.transform =
+                `rotate(${angle}deg) translateY(-55px)`;
+
+            sword.animate(
+                [
+                    {
+                        opacity: 0,
+                        transform:
+                            `rotate(${angle}deg)
+                             translateY(-25px)
+                             scale(.3)`
+                    },
+                    {
+                        opacity: 1,
+                        transform:
+                            `rotate(${angle}deg)
+                             translateY(-55px)
+                             scale(1)`
+                    },
+                    {
+                        opacity: 0,
+                        transform:
+                            `rotate(${angle + 30}deg)
+                             translateY(-70px)
+                             scale(.3)`
+                    }
+                ],
+                {
+                    duration: 700
+                }
+            );
+        }
+
+        return true;
+    }
+
+
+    // ------------------------------
+    // 지면 강타
+    // ------------------------------
+
+    if (skillId === "groundSmash") {
+
+        const ground =
+            createVFX(
+                "ground-smash",
+                cx,
+                cy + 20,
+                240,
+                70
+            );
+
+        ground.style.borderTop =
+            "6px solid #ffb45c";
+
+        ground.style.borderRadius =
+            "50%";
+
+        ground.style.boxShadow =
+            "0 0 20px #ff7b22";
+
+        ground.animate(
+            [
+                {
+                    transform:
+                        "scaleX(.1)",
+                    opacity: 1
+                },
+                {
+                    transform:
+                        "scaleX(1)",
+                    opacity: 1
+                },
+                {
+                    transform:
+                        "scaleX(1.4)",
+                    opacity: 0
+                }
+            ],
+            {
+                duration: 500
+            }
+        );
+
+        for (let i = 0; i < 18; i++) {
+            particle(
+                i % 2
+                    ? "#ffb45c"
+                    : "#fff0b0",
+                7,
+                100,
+                550
+            );
+        }
+
+        return true;
+    }
+
+
+    // ------------------------------
+    // 반격
+    // ------------------------------
+
+    if (skillId === "counter") {
+
+        const guard =
+            createVFX(
+                "counter-guard",
+                cx,
+                cy,
+                110,
+                110
+            );
+
+        guard.style.border =
+            "5px solid #fff3a0";
+
+        guard.style.borderRadius =
+            "50%";
+
+        guard.style.boxShadow =
+            "0 0 20px #ffd84d, inset 0 0 25px #ffb300";
+
+        guard.animate(
+            [
+                {
+                    transform: "scale(.2)",
+                    opacity: 0
+                },
+                {
+                    transform: "scale(1)",
+                    opacity: 1
+                },
+                {
+                    transform: "scale(1.2)",
+                    opacity: 0
+                }
+            ],
+            {
+                duration: 350
+            }
+        );
+
+        setTimeout(() => {
+            shockwave("#ffffff", 150, 300);
+
+            for (let i = 0; i < 12; i++) {
+                particle("#fff0a0", 6, 90, 350);
+            }
+        }, 180);
+
+        return true;
+    }
+
+
+    // ==================================================
+    // 🥷 닌자
+    // ==================================================
+
+    // ------------------------------
+    // 연속 대시 베기
+    // ------------------------------
+
+    if (skillId === "dashSlash") {
+
+        for (let i = 0; i < 5; i++) {
+
+            const slash =
+                createVFX(
+                    "ninja-afterimage",
+                    cx - i * 18,
+                    cy,
+                    80,
+                    80
+                );
+
+            slash.style.border =
+                "2px solid rgba(255,40,70,.8)";
+
+            slash.style.borderRadius =
+                "50%";
+
+            slash.style.boxShadow =
+                "0 0 15px #ff1744";
+
+            slash.animate(
+                [
+                    {
+                        transform:
+                            "scale(.3) rotate(-25deg)",
+                        opacity: 0
+                    },
+                    {
+                        transform:
+                            "scale(1) rotate(10deg)",
+                        opacity: .8
+                    },
+                    {
+                        transform:
+                            "scale(.5) rotate(25deg)",
+                        opacity: 0
+                    }
+                ],
+                {
+                    duration: 260 + i * 50
+                }
+            );
+        }
+
+        return true;
+    }
+
+
+    // ------------------------------
+    // 독 수리검
+    // ------------------------------
+
+    if (skillId === "poisonShuriken") {
+
+        const poison =
+            createVFX(
+                "poison-cloud",
+                cx,
+                cy,
+                120,
+                120
+            );
+
+        poison.style.borderRadius =
+            "50%";
+
+        poison.style.background =
+            "radial-gradient(circle, rgba(100,255,50,.45), rgba(30,255,70,.15), transparent 70%)";
+
+        poison.style.boxShadow =
+            "0 0 20px #39ff14, 0 0 50px #39ff14";
+
+        poison.animate(
+            [
+                {
+                    transform:
+                        "scale(.1)",
+                    opacity: 0
+                },
+                {
+                    transform:
+                        "scale(1)",
+                    opacity: 1
+                },
+                {
+                    transform:
+                        "scale(1.5)",
+                    opacity: 0
+                }
+            ],
+            {
+                duration: 700
+            }
+        );
+
+        for (let i = 0; i < 20; i++) {
+            particle("#39ff14", 5, 80, 700);
+        }
+
+        return true;
+    }
+
+
+    // ------------------------------
+    // 혈월 베기
+    // ------------------------------
+
+    if (skillId === "bloodMoonSlash") {
+
+        const moon =
+            createVFX(
+                "blood-moon",
+                cx,
+                cy,
+                180,
+                180
+            );
+
+        moon.style.border =
+            "10px solid transparent";
+
+        moon.style.borderRightColor =
+            "#ff1744";
+
+        moon.style.borderRadius =
+            "50%";
+
+        moon.style.filter =
+            "drop-shadow(0 0 12px #ff1744)";
+
+        moon.animate(
+            [
+                {
+                    transform:
+                        "rotate(-55deg) scale(.2)",
+                    opacity: 0
+                },
+                {
+                    transform:
+                        "rotate(-10deg) scale(1)",
+                    opacity: 1
+                },
+                {
+                    transform:
+                        "rotate(35deg) scale(1.3)",
+                    opacity: 0
+                }
+            ],
+            {
+                duration: 600
+            }
+        );
+
+        for (let i = 0; i < 10; i++) {
+            particle("#ff1744", 5, 100, 500);
+        }
+
+        return true;
+    }
+
+
+    // ------------------------------
+    // 수리검 난사
+    // ------------------------------
+
+    if (skillId === "shurikenRain") {
+
+        for (let i = 0; i < 12; i++) {
+
+            const shuriken =
+                createVFX(
+                    "shuriken-projectile",
+                    cx,
+                    cy,
+                    20,
+                    20
+                );
+
+            shuriken.textContent = "✦";
+
+            shuriken.style.color =
+                "#dff8ff";
+
+            shuriken.style.fontSize =
+                "20px";
+
+            shuriken.style.textShadow =
+                "0 0 10px #7ddcff";
+
+            const angle =
+                (Math.PI * 2 * i) / 12;
+
+            const distance =
+                60 + Math.random() * 100;
+
+            shuriken.animate(
+                [
+                    {
+                        transform:
+                            "translate(0,0) rotate(0deg)",
+                        opacity: 1
+                    },
+                    {
+                        transform:
+                            `translate(
+                                ${Math.cos(angle) * distance}px,
+                                ${Math.sin(angle) * distance}px
+                            )
+                            rotate(720deg)`,
+                        opacity: 0
+                    }
+                ],
+                {
+                    duration:
+                        350 + Math.random() * 250
+                }
+            );
+        }
+
+        return true;
+    }
+
+
+    // ------------------------------
+    // 그림자 이동
+    // ------------------------------
+
+    if (skillId === "shadowStep") {
+
+        const shadow =
+            createVFX(
+                "shadow-step",
+                cx,
+                cy,
+                110,
+                110
+            );
+
+        shadow.style.borderRadius =
+            "50%";
+
+        shadow.style.background =
+            "radial-gradient(circle, rgba(0,0,0,.8), rgba(70,20,100,.4), transparent 70%)";
+
+        shadow.style.boxShadow =
+            "0 0 30px #7b2cff";
+
+        shadow.animate(
+            [
+                {
+                    transform:
+                        "scale(.2)",
+                    opacity: 0
+                },
+                {
+                    transform:
+                        "scale(1.2)",
+                    opacity: .9
+                },
+                {
+                    transform:
+                        "scale(.1)",
+                    opacity: 0
+                }
+            ],
+            {
+                duration: 550
+            }
+        );
+
+        for (let i = 0; i < 12; i++) {
+            particle("#9d7cff", 5, 65, 500);
+        }
+
+        return true;
+    }
+
+
+    // ------------------------------
+    // 폭탄
+    // ------------------------------
+
+    if (skillId === "bomb") {
+
+        const bomb =
+            createVFX(
+                "bomb-core",
+                cx,
+                cy,
+                55,
+                55
+            );
+
+        bomb.textContent = "💣";
+
+        bomb.style.display = "flex";
+        bomb.style.alignItems = "center";
+        bomb.style.justifyContent = "center";
+        bomb.style.fontSize = "34px";
+
+        bomb.animate(
+            [
+                {
+                    transform:
+                        "translateY(-25px) scale(.4)",
+                    opacity: 0
+                },
+                {
+                    transform:
+                        "translateY(0) scale(1)",
+                    opacity: 1
+                },
+                {
+                    transform:
+                        "translateY(5px) scale(1.2)",
+                    opacity: 0
+                }
+            ],
+            {
+                duration: 350
+            }
+        );
+
+        setTimeout(() => {
+
+            shockwave("#ff7b22", 150, 450);
+
+            for (let i = 0; i < 18; i++) {
+                particle(
+                    i % 2
+                        ? "#ff4500"
+                        : "#fff0a0",
+                    7,
+                    100,
+                    500
+                );
+            }
+
+        }, 250);
+
+        return true;
+    }
+
+
+    // ==================================================
+    // 🧙 마법사
+    // ==================================================
+
+    // ------------------------------
+    // 대형 파이어볼
+    // ------------------------------
+
+    if (skillId === "bigFireball") {
+
+        const fire =
+            createVFX(
+                "mega-fireball",
+                cx,
+                cy,
+                120,
+                120
+            );
+
+        fire.style.borderRadius =
+            "50%";
+
+        fire.style.background =
+            "radial-gradient(circle, #fffbd0 0%, #ffb300 35%, #ff4500 65%, transparent 75%)";
+
+        fire.style.boxShadow =
+            "0 0 25px #fff0a0, 0 0 60px #ff6a00";
+
+        fire.animate(
+            [
+                {
+                    transform:
+                        "scale(.1)",
+                    opacity: 0
+                },
+                {
+                    transform:
+                        "scale(1)",
+                    opacity: 1
+                },
+                {
+                    transform:
+                        "scale(1.8)",
+                    opacity: 0
+                }
+            ],
+            {
+                duration: 600
+            }
+        );
+
+        for (let i = 0; i < 20; i++) {
+            particle(
+                i % 2
+                    ? "#ff6a00"
+                    : "#fff0a0",
+                6,
+                100,
+                600
+            );
+        }
+
+        return true;
+    }
+
+
+    // ------------------------------
+    // 마법 방어막
+    // ------------------------------
+
+    if (skillId === "barrier") {
+
+        const magic =
+            createVFX(
+                "magic-barrier",
+                cx,
+                cy,
+                150,
+                150
+            );
+
+        magic.style.border =
+            "3px solid #b86cff";
+
+        magic.style.borderRadius =
+            "50%";
+
+        magic.style.boxShadow =
+            "0 0 20px #b86cff, inset 0 0 30px #6c2cff";
+
+        magic.animate(
+            [
+                {
+                    transform:
+                        "rotate(0deg) scale(.3)",
+                    opacity: 0
+                },
+                {
+                    transform:
+                        "rotate(180deg) scale(1)",
+                    opacity: 1
+                },
+                {
+                    transform:
+                        "rotate(360deg) scale(1.1)",
+                    opacity: 0
+                }
+            ],
+            {
+                duration: 850
+            }
+        );
+
+        for (let i = 0; i < 8; i++) {
+
+            const rune =
+                createVFX(
+                    "magic-rune",
+                    cx,
+                    cy,
+                    20,
+                    20
+                );
+
+            rune.textContent = "✦";
+
+            rune.style.color = "#e5c6ff";
+            rune.style.fontSize = "20px";
+            rune.style.textShadow =
+                "0 0 12px #b86cff";
+
+            const angle =
+                i * Math.PI / 4;
+
+            rune.animate(
+                [
+                    {
+                        transform:
+                            `rotate(${angle}rad)
+                             translateY(-35px)`,
+                        opacity: 0
+                    },
+                    {
+                        transform:
+                            `rotate(${angle}rad)
+                             translateY(-65px)`,
+                        opacity: 1
+                    },
+                    {
+                        transform:
+                            `rotate(${angle}rad)
+                             translateY(-85px)`,
+                        opacity: 0
+                    }
+                ],
+                {
+                    duration: 700
+                }
+            );
+        }
+
+        return true;
+    }
+
+
+    // ------------------------------
+    // 빙결
+    // ------------------------------
+
+    if (skillId === "ice") {
+
+        const freeze =
+            createVFX(
+                "ice-freeze",
+                cx,
+                cy,
+                130,
+                130
+            );
+
+        freeze.style.border =
+            "3px solid #9df5ff";
+
+        freeze.style.clipPath =
+            "polygon(50% 0%, 61% 28%, 88% 12%, 72% 40%, 100% 50%, 72% 61%, 88% 88%, 61% 72%, 50% 100%, 39% 72%, 12% 88%, 28% 61%, 0% 50%, 28% 40%, 12% 12%, 39% 28%)";
+
+        freeze.style.background =
+            "rgba(120,230,255,.25)";
+
+        freeze.style.boxShadow =
+            "0 0 25px #55eaff";
+
+        freeze.animate(
+            [
+                {
+                    transform:
+                        "scale(.1) rotate(0deg)",
+                    opacity: 0
+                },
+                {
+                    transform:
+                        "scale(1) rotate(45deg)",
+                    opacity: 1
+                },
+                {
+                    transform:
+                        "scale(1.25) rotate(90deg)",
+                    opacity: 0
+                }
+            ],
+            {
+                duration: 650
+            }
+        );
+
+        for (let i = 0; i < 12; i++) {
+            particle("#bffaff", 6, 80, 600);
+        }
+
+        return true;
+    }
+
+
+    // ------------------------------
+    // 순간이동
+    // ------------------------------
+
+    if (skillId === "teleport") {
+
+        const portal =
+            createVFX(
+                "teleport-portal",
+                cx,
+                cy,
+                120,
+                120
+            );
+
+        portal.style.border =
+            "4px solid #c58cff";
+
+        portal.style.borderRadius =
+            "50%";
+
+        portal.style.boxShadow =
+            "0 0 20px #c58cff, 0 0 50px #6c2cff";
+
+        portal.animate(
+            [
+                {
+                    transform:
+                        "rotate(0deg) scale(.1)",
+                    opacity: 0
+                },
+                {
+                    transform:
+                        "rotate(180deg) scale(1)",
+                    opacity: 1
+                },
+                {
+                    transform:
+                        "rotate(360deg) scale(.1)",
+                    opacity: 0
+                }
+            ],
+            {
+                duration: 550
+            }
+        );
+
+        for (let i = 0; i < 16; i++) {
+            particle("#d9b3ff", 5, 90, 550);
+        }
+
+        return true;
+    }
+
+
+    // ------------------------------
+    // 메테오
+    // ------------------------------
+
+    if (skillId === "meteor") {
+
+        const warning =
+            createVFX(
+                "meteor-warning",
+                cx,
+                cy,
+                150,
+                45
+            );
+
+        warning.style.border =
+            "3px solid #ff6a22";
+
+        warning.style.borderRadius =
+            "50%";
+
+        warning.style.boxShadow =
+            "0 0 25px #ff4500";
+
+        warning.animate(
+            [
+                {
+                    transform:
+                        "scaleX(.2)",
+                    opacity: 0
+                },
+                {
+                    transform:
+                        "scaleX(1)",
+                    opacity: 1
+                },
+                {
+                    transform:
+                        "scaleX(1.2)",
+                    opacity: 0
+                }
+            ],
+            {
+                duration: 450
+            }
+        );
+
+        setTimeout(() => {
+
+            const impact =
+                createVFX(
+                    "meteor-impact-main",
+                    cx,
+                    cy,
+                    170,
+                    170
+                );
+
+            impact.style.border =
+                "5px solid #ff9d32";
+
+            impact.style.borderRadius =
+                "50%";
+
+            impact.style.background =
+                "radial-gradient(circle, #fff4a0, #ff7b22 35%, transparent 70%)";
+
+            impact.style.boxShadow =
+                "0 0 30px #ff6a00, 0 0 70px #ff3300";
+
+            impact.animate(
+                [
+                    {
+                        transform:
+                            "scale(.1)",
+                        opacity: 1
+                    },
+                    {
+                        transform:
+                            "scale(1)",
+                        opacity: 1
+                    },
+                    {
+                        transform:
+                            "scale(1.7)",
+                        opacity: 0
+                    }
+                ],
+                {
+                    duration: 550
+                }
+            );
+
+            for (let i = 0; i < 20; i++) {
+                particle("#ffb347", 7, 120, 500);
+            }
+
+        }, 300);
+
+        return true;
+    }
+
+
+    // ------------------------------
+    // 마법 화살
+    // ------------------------------
+
+    if (skillId === "magicArrow") {
+
+        for (let i = -2; i <= 2; i++) {
+
+            const arrow =
+                createVFX(
+                    "magic-arrow",
+                    cx,
+                    cy + i * 12,
+                    70,
+                    12
+                );
+
+            arrow.style.background =
+                "linear-gradient(90deg, transparent, #b86cff, #ffffff)";
+
+            arrow.style.boxShadow =
+                "0 0 10px #b86cff";
+
+            arrow.style.borderRadius =
+                "50%";
+
+            arrow.animate(
+                [
+                    {
+                        transform:
+                            "translateX(-20px) scaleX(.1)",
+                        opacity: 0
+                    },
+                    {
+                        transform:
+                            "translateX(0) scaleX(1)",
+                        opacity: 1
+                    },
+                    {
+                        transform:
+                            "translateX(130px) scaleX(1.2)",
+                        opacity: 0
+                    }
+                ],
+                {
+                    duration:
+                        300 + Math.abs(i) * 50
+                }
+            );
+        }
+
+        return true;
+    }
+
+
+    // ==================================================
+    // 🤖 로봇
+    // ==================================================
+
+    // ------------------------------
+    // EMP
+    // ------------------------------
+
+    if (skillId === "emp") {
+
+        const emp =
+            createVFX(
+                "emp-field",
+                cx,
+                cy,
+                190,
+                190
+            );
+
+        emp.style.border =
+            "4px solid #4deaff";
+
+        emp.style.borderRadius =
+            "50%";
+
+        emp.style.boxShadow =
+            "0 0 25px #00eaff, inset 0 0 35px #008cff";
+
+        emp.animate(
+            [
+                {
+                    transform:
+                        "scale(.1)",
+                    opacity: 0
+                },
+                {
+                    transform:
+                        "scale(1)",
+                    opacity: 1
+                },
+                {
+                    transform:
+                        "scale(1.5)",
+                    opacity: 0
+                }
+            ],
+            {
+                duration: 650
+            }
+        );
+
+        for (let i = 0; i < 18; i++) {
+
+            const spark =
+                createVFX(
+                    "emp-spark",
+                    cx,
+                    cy,
+                    5,
+                    30
+                );
+
+            spark.style.background =
+                "#66f5ff";
+
+            spark.style.boxShadow =
+                "0 0 12px #00eaff";
+
+            const angle =
+                Math.random() * Math.PI * 2;
+
+            spark.animate(
+                [
+                    {
+                        transform:
+                            `rotate(${angle}rad)
+                             scaleY(.2)`,
+                        opacity: 1
+                    },
+                    {
+                        transform:
+                            `rotate(${angle}rad)
+                             scaleY(1)
+                             translateY(-70px)`,
+                        opacity: 0
+                    }
+                ],
+                {
+                    duration: 450
+                }
+            );
+        }
+
+        return true;
+    }
+
+
+    // ------------------------------
+    // 미사일
+    // ------------------------------
+
+    if (skillId === "missile") {
+
+        for (let i = 0; i < 3; i++) {
+
+            const missile =
+                createVFX(
+                    "missile-trail",
+                    cx,
+                    cy + (i - 1) * 14,
+                    80,
+                    10
+                );
+
+            missile.style.background =
+                "linear-gradient(90deg, #ff3300, #ffb347, transparent)";
+
+            missile.style.borderRadius =
+                "50%";
+
+            missile.style.boxShadow =
+                "0 0 12px #ff4500";
+
+            missile.animate(
+                [
+                    {
+                        transform:
+                            "translateX(-20px)",
+                        opacity: 0
+                    },
+                    {
+                        transform:
+                            "translateX(40px)",
+                        opacity: 1
+                    },
+                    {
+                        transform:
+                            "translateX(120px)",
+                        opacity: 0
+                    }
+                ],
+                {
+                    duration: 350 + i * 70
+                }
+            );
+        }
+
+        setTimeout(() => {
+
+            shockwave("#ff6a22", 130, 400);
+
+            for (let i = 0; i < 12; i++) {
+                particle("#ff9d32", 6, 80, 400);
+            }
+
+        }, 250);
+
+        return true;
+    }
+
+
+    // ------------------------------
+    // 로켓 펀치
+    // ------------------------------
+
+    if (skillId === "rocketPunch") {
+
+        const punch =
+            createVFX(
+                "rocket-punch",
+                cx,
+                cy,
+                90,
+                90
+            );
+
+        punch.textContent = "👊";
+
+        punch.style.display = "flex";
+        punch.style.alignItems = "center";
+        punch.style.justifyContent = "center";
+        punch.style.fontSize = "48px";
+
+        punch.style.filter =
+            "drop-shadow(0 0 15px #ff5d5d)";
+
+        punch.animate(
+            [
+                {
+                    transform:
+                        "translateX(-30px) scale(.4)",
+                    opacity: 0
+                },
+                {
+                    transform:
+                        "translateX(10px) scale(1.1)",
+                    opacity: 1
+                },
+                {
+                    transform:
+                        "translateX(70px) scale(1.3)",
+                    opacity: 0
+                }
+            ],
+            {
+                duration: 350
+            }
+        );
+
+        shockwave("#ff5d5d", 130, 400);
+
+        return true;
+    }
+
+
+    // ------------------------------
+    // 레이저
+    // ------------------------------
+
+    if (skillId === "laser") {
+
+        const laser =
+            createVFX(
+                "laser-charge",
+                cx,
+                cy,
+                60,
+                60
+            );
+
+        laser.style.border =
+            "3px solid #66eaff";
+
+        laser.style.borderRadius =
+            "50%";
+
+        laser.style.boxShadow =
+            "0 0 20px #66eaff";
+
+        laser.animate(
+            [
+                {
+                    transform:
+                        "scale(.2)",
+                    opacity: 0
+                },
+                {
+                    transform:
+                        "scale(1)",
+                    opacity: 1
+                },
+                {
+                    transform:
+                        "scale(.2)",
+                    opacity: 0
+                }
+            ],
+            {
+                duration: 300
+            }
+        );
+
+        setTimeout(() => {
+
+            shockwave("#ffffff", 100, 220);
+
+        }, 120);
+
+        return true;
+    }
+
+
+    // ------------------------------
+    // 강화 장갑
+    // ------------------------------
+
+    if (skillId === "armor") {
+
+        const armor =
+            createVFX(
+                "armor-upgrade",
+                cx,
+                cy,
+                130,
+                130
+            );
+
+        armor.style.border =
+            "5px solid #b8c8d8";
+
+        armor.style.borderRadius =
+            "18px";
+
+        armor.style.boxShadow =
+            "0 0 20px #b8c8d8, inset 0 0 25px #71808f";
+
+        armor.animate(
+            [
+                {
+                    transform:
+                        "scale(.5) rotate(-10deg)",
+                    opacity: 0
+                },
+                {
+                    transform:
+                        "scale(1) rotate(0deg)",
+                    opacity: 1
+                },
+                {
+                    transform:
+                        "scale(1.15) rotate(5deg)",
+                    opacity: 0
+                }
+            ],
+            {
+                duration: 650
+            }
+        );
+
+        for (let i = 0; i < 8; i++) {
+            particle("#d9e5ef", 6, 65, 500);
+        }
+
+        return true;
+    }
+
+
+    // ------------------------------
+    // 공격 드론
+    // ------------------------------
+
+    if (skillId === "drone") {
+
+        const drone =
+            createVFX(
+                "attack-drone",
+                cx,
+                cy,
+                70,
+                70
+            );
+
+        drone.textContent = "🤖";
+
+        drone.style.display = "flex";
+        drone.style.alignItems = "center";
+        drone.style.justifyContent = "center";
+        drone.style.fontSize = "38px";
+
+        drone.style.filter =
+            "drop-shadow(0 0 12px #8fa8c8)";
+
+        drone.animate(
+            [
+                {
+                    transform:
+                        "translateY(35px) scale(.2)",
+                    opacity: 0
+                },
+                {
+                    transform:
+                        "translateY(0) scale(1)",
+                    opacity: 1
+                },
+                {
+                    transform:
+                        "translateY(-20px) scale(.9)",
+                    opacity: 0
+                }
+            ],
+            {
+                duration: 650
+            }
+        );
+
+        for (let i = 0; i < 6; i++) {
+
+            const shot =
+                createVFX(
+                    "drone-shot",
+                    cx,
+                    cy,
+                    6,
+                    6
+                );
+
+            shot.style.background =
+                "#8fa8c8";
+
+            shot.style.boxShadow =
+                "0 0 10px #8fa8c8";
+
+            const angle =
+                i * Math.PI / 3;
+
+            shot.animate(
+                [
+                    {
+                        transform:
+                            "translate(0,0)",
+                        opacity: 1
+                    },
+                    {
+                        transform:
+                            `translate(
+                                ${Math.cos(angle) * 70}px,
+                                ${Math.sin(angle) * 70}px
+                            )`,
+                        opacity: 0
+                    }
+                ],
+                {
+                    duration: 450
+                }
+            );
+        }
+
+        return true;
+    }
+
+
+    return false;
 }
 
 socket.on("meteorImpact", data => {
@@ -5681,41 +7344,14 @@ socket.on(
         }
 
 
-        // 닌자 대시
         if (
-            data.character === "ninja" &&
-            (data.skillId === "dashSlash" || data.skill === 1)
+            data.skillId &&
+            showNewSkillEffect(p, data)
         ) {
-
-            showDashEffect(
-                p.x,
-                p.y,
-                p.direction
-            );
-
             return;
         }
 
-
-        // 마법 방어막
-        if (
-            data.character === "wizard" &&
-            (data.skillId === "barrier" || data.skill === 2)
-        ) {
-
-            showShieldEffect(
-                p.x,
-                p.y
-            );
-
-            return;
-        }
-
-
-        if (data.skillId && showNewSkillEffect(p, data)) {
-            return;
-        }
-
+        // 기존 기본 스킬 효과
         showSkillEffect(
             p.x,
             p.y,
@@ -5723,8 +7359,8 @@ socket.on(
             data.skill
         );
 
-    }
-);
+            }
+        );
 
 
 // ==============================
