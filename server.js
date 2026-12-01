@@ -445,17 +445,17 @@ const skillDefinitions = {
     shieldBash: { name: "방패 강타", cooldown: 3000, damage: 20, type: "melee", range: 120 },
     swordWave: { name: "검의 충격파", cooldown: 4500, damage: 25, type: "projectile", projectileType: "swordWave", speed: 9, radius: 16, life: 900, maxDistance: 260 },
     dashSlash: { name: "돌진 베기", cooldown: 5000, damage: 22, type: "dash", range: 110 },
-    spinSlash: { name: "회전 베기", cooldown: 4000, damage: 18, type: "area", range: 140 },
+    swordBarrier: { name: "검의 결계", cooldown: 4500, damage: 18, type: "area", range: 150 },
     groundSmash: { name: "지면 강타", cooldown: 5000, damage: 24, type: "area", range: 220 },
     counter: { name: "반격", cooldown: 6000, damage: 25, type: "counter" },
     poisonShuriken: { name: "독 수리검", cooldown: 5000, damage: 8, type: "projectile", projectileType: "poisonShuriken", speed: 10, radius: 13, life: 1200, maxDistance: 500 },
     smoke: { name: "연막", cooldown: 5500, type: "smoke", duration: 2500 },
     shurikenRain: { name: "수리검 난사", cooldown: 4500, damage: 6, type: "burst", count: 5, spread: 0.55 },
     shadowStep: { name: "그림자 이동", cooldown: 5000, type: "teleport", distance: 220 },
-    tripleStrike: { name: "삼연격", cooldown: 4500, damage: 8, type: "multiMelee", range: 110, count: 3, interval: 140 },
+    bomb: { name: "폭탄 투척", cooldown: 5000, damage: 22, type: "projectile", projectileType: "bomb", speed: 7, radius: 15, life: 1200, maxDistance: 350, explosionRadius: 85 },
     bigFireball: { name: "대형 파이어볼", cooldown: 4000, damage: 30, type: "projectile", projectileType: "bigFireball", speed: 7, radius: 30, life: 1700, maxDistance: 500 },
     barrier: { name: "마법 방어막", cooldown: 6000, type: "shield", duration: 1800 },
-    ice: { name: "빙결", cooldown: 4500, damage: 10, type: "slow", range: 350, duration: 1500, multiplier: 0 },
+    ice: { name: "빙결", cooldown: 4500, damage: 8, type: "slow", range: 120, duration: 1500, multiplier: 0 },
     teleport: { name: "순간이동", cooldown: 5000, type: "teleport", distance: 240 },
     meteor: { name: "메테오", cooldown: 6500, damage: 28, type: "targetArea", range: 260, radius: 90 },
     magicArrow: { name: "마법 화살", cooldown: 3000, damage: 25, type: "projectile", projectileType: "magicArrow", speed: 18, radius: 9, life: 1200, maxDistance: 450 },
@@ -478,8 +478,8 @@ const skillDefinitions = {
 
 
 const characterSkillPool = {
-    knight: ["shieldBash", "swordWave", "dashSlash", "spinSlash", "groundSmash", "counter"],
-    ninja: ["dashSlash", "poisonShuriken", "smoke", "shurikenRain", "shadowStep", "tripleStrike"],
+    knight: ["shieldBash", "swordWave", "dashSlash", "swordBarrier", "groundSmash", "counter"],
+    ninja: ["dashSlash", "poisonShuriken", "smoke", "shurikenRain", "shadowStep", "bomb"],
     wizard: ["bigFireball", "barrier", "ice", "teleport", "meteor", "magicArrow"],
     robot: ["emp", "missile", "rocketPunch", "laser", "armor", "drone"]
 };
@@ -3215,7 +3215,8 @@ function addProjectile(
         missile: { speed: 6, damage: 30, radius: 16, life: 1800, maxDistance: 500 },
         rocketPunch: { speed: 12, damage: 24, radius: 18, life: 1100, maxDistance: 350 },
         laser: { speed: 18, damage: 26, radius: 10, life: 700, maxDistance: 500 },
-        drone: { speed: 5, damage: 22, radius: 17, life: 2200, maxDistance: 500 }
+        drone: { speed: 5, damage: 22, radius: 17, life: 2200, maxDistance: 500 },
+        bomb: { speed: 7, damage: 22, radius: 15, life: 1200, maxDistance: 350 }
 
 
 
@@ -3722,6 +3723,26 @@ function laserDamage(room, player, direction, damageAmount, range) {
     io.to(room.code).emit("laserEffect", { playerId: player.id, direction: d, range });
 }
 
+function explodeBomb(room, owner, x, y, damageAmount, radius) {
+    if (!room || !room.started) return;
+
+    for (const target of Object.values(room.players)) {
+        if (!target || target.id === owner.id || target.hp <= 0 || target.shield) continue;
+        const tx = target.x + PLAYER_SIZE / 2;
+        const ty = target.y + PLAYER_SIZE / 2;
+        if (Math.hypot(tx - x, ty - y) <= radius) {
+            damage(room, owner, target, damageAmount);
+        }
+    }
+
+    io.to(room.code).emit("bombExplosion", {
+        playerId: owner.id,
+        x,
+        y,
+        radius
+    });
+}
+
 function executeSelectedSkill(room, player, skillId, direction) {
     const skill = skillDefinitions[skillId];
     if (!skill) return;
@@ -3734,7 +3755,10 @@ function executeSelectedSkill(room, player, skillId, direction) {
         else player.dash = { direction: d, steps: 3, stepDistance: 85, damage: skill.damage };
         return;
     }
-    if (skillId === "spinSlash") { areaDamage(room, player, skill.damage, skill.range); return; }
+    if (skillId === "swordBarrier") {
+        areaDamage(room, player, skill.damage, skill.range);
+        return;
+    }
     if (skillId === "groundSmash") {
         areaDamage(room, player, skill.damage, skill.range);
         const target = opponent(room, player.id);
@@ -3774,75 +3798,8 @@ function executeSelectedSkill(room, player, skillId, direction) {
         player.invulnerableUntil = Date.now() + 500;
         return;
     }
-    if (skillId === "tripleStrike") {
-
-        let currentDirection = d;
-
-        const rotate60 = (dir) => ({
-            x:
-                dir.x * Math.cos(Math.PI / 3)
-                - dir.y * Math.sin(Math.PI / 3),
-
-            y:
-                dir.x * Math.sin(Math.PI / 3)
-                + dir.y * Math.cos(Math.PI / 3)
-        });
-
-        let step = 0;
-
-        const triangleMove = setInterval(() => {
-
-            if (
-                !rooms[room.code] ||
-                !rooms[room.code].players[player.id] ||
-                !room.started
-            ) {
-                clearInterval(triangleMove);
-                return;
-            }
-
-            player.x +=
-                currentDirection.x * 55;
-
-            player.y +=
-                currentDirection.y * 55;
-
-            player.x = Math.max(
-                0,
-                Math.min(
-                    WIDTH - PLAYER_SIZE,
-                    player.x
-                )
-            );
-            
-
-                player.y = Math.max(
-                0,
-                Math.min(
-                    HEIGHT - PLAYER_SIZE,
-                    player.y
-                )
-            );
-
-            melee(
-                room,
-                player,
-                8,
-                90
-            );
-
-            step++;
-
-            currentDirection =
-                rotate60(currentDirection);
-
-            if (step >= 3) {
-                clearInterval(triangleMove);
-            }
-            
-
-        }, 140);
-
+    if (skillId === "bomb") {
+        addProjectile(room, player, "bomb", d);
         return;
     }
     if (skillId === "bigFireball") { addProjectile(room, player, "bigFireball", d); return; }
@@ -3877,9 +3834,9 @@ function executeSelectedSkill(room, player, skillId, direction) {
             d.y * 260;
 
         const meteorOffsets = [
-            { x: -45, y: -20 },
+            { x: -24, y: 0 },
             { x: 0, y: 0 },
-            { x: 45, y: 20 }
+            { x: 24, y: 0 }
         ];
 
         meteorOffsets.forEach((offset, index) => {
@@ -3904,7 +3861,10 @@ function executeSelectedSkill(room, player, skillId, direction) {
                     {
                         playerId: player.id,
                         x: targetX + offset.x,
-                        y: targetY + offset.y
+                        y: targetY + offset.y,
+                        startY: targetY - 260,
+                        damage: 28,
+                        radius: 90
                     }
                 );
 
@@ -4878,13 +4838,6 @@ function movementTick() {
                     )
 
                 );
-            if (
-                player.empUntil &&
-                player.empUntil > Date.now()
-            ) {
-                speed = 0;
-            }
-
         }
 
     }
@@ -5768,6 +5721,12 @@ function gameTick() {
 
 
 
+                if (attacker && projectile.type === "bomb") {
+                    explodeBomb(room, attacker, projectile.x, projectile.y, projectile.damage, projectile.explosionRadius || 85);
+                    room.projectiles.splice(i, 1);
+                    continue;
+                }
+
                 if (
 
 
@@ -6061,6 +6020,13 @@ function gameTick() {
 
 
             ) {
+
+                if (projectile.type === "bomb") {
+                    const owner = room.players[projectile.ownerId];
+                    if (owner) {
+                        explodeBomb(room, owner, Math.max(0, Math.min(WIDTH, projectile.x)), Math.max(0, Math.min(HEIGHT, projectile.y)), projectile.damage, projectile.explosionRadius || 85);
+                    }
+                }
 
 
 

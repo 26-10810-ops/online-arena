@@ -280,9 +280,9 @@ function playCharacterAttackSound(
 function playCharacterSkillSound(skillId) {
     const skillSounds = {
         shieldBash: "knightSkill1", swordWave: "knightSkill2", counter: "knightSkill2",
-        spinSlash: "knightSkill1", groundSmash: "knightSkill1", dashSlash: "ninjaSkill1",
+        swordBarrier: "knightSkill1", groundSmash: "knightSkill1", dashSlash: "ninjaSkill1",
         poisonShuriken: "ninjaSkill2", smoke: "ninjaSkill2", shurikenRain: "ninjaSkill2",
-        shadowStep: "ninjaSkill1", tripleStrike: "ninjaSkill1", bigFireball: "wizardSkill1",
+        shadowStep: "ninjaSkill1", bomb: "ninjaSkill2", bigFireball: "wizardSkill1",
         barrier: "wizardSkill2", ice: "wizardSkill1", teleport: "wizardSkill2",
         meteor: "wizardSkill1", magicArrow: "wizardSkill1", emp: "robotSkill1",
         missile: "robotSkill2", rocketPunch: "robotSkill2", laser: "robotSkill2",
@@ -463,9 +463,9 @@ const characterSkillPool = {
             description: "적을 향해 빠르게 돌진하며 공격합니다."
         },
         {
-            id: "spinSlash",
-            name: "회전 베기",
-            description: "주변의 적을 회전하며 공격합니다."
+            id: "swordBarrier",
+            name: "검의 결계",
+            description: "주변에 검의 에너지를 펼쳐 가까운 적을 공격합니다."
         },
         {
             id: "groundSmash",
@@ -507,9 +507,9 @@ const characterSkillPool = {
             description: "짧은 거리를 순간적으로 이동합니다."
         },
         {
-            id: "tripleStrike",
-            name: "삼연격",
-            description: "빠르게 세 번 공격합니다."
+            id: "bomb",
+            name: "폭탄 투척",
+            description: "폭탄을 던져 폭발 범위의 적에게 피해를 줍니다."
         }
     ],
 
@@ -4332,14 +4332,14 @@ const selectedSkillCooldowns = {
     shieldBash: 3000,
     swordWave: 4500,
     dashSlash: 5000,
-    spinSlash: 4000,
+    swordBarrier: 4500,
     groundSmash: 5000,
     counter: 6000,
     poisonShuriken: 5000,
     smoke: 5500,
     shurikenRain: 4500,
     shadowStep: 5000,
-    tripleStrike: 4500,
+    bomb: 5000,
     bigFireball: 4000,
     barrier: 6000,
     ice: 4500,
@@ -5284,6 +5284,13 @@ function renderProjectiles(
             element.style.filter = "drop-shadow(0 0 8px #9aa7b8)";
         }
 
+        else if (projectile.type === "bomb") {
+            element.textContent = "💣";
+            element.style.fontSize = "30px";
+            element.style.filter = "drop-shadow(0 0 8px #ff5a36)";
+            element.style.textShadow = "0 0 15px #ff7b3d, 0 0 28px #ff3d00";
+        }
+
         else if (
             projectile.type ===
             "swordWave"
@@ -5449,32 +5456,69 @@ function showNewSkillEffect(p, data) {
     else if (skillId === "bigFireball") ring(100,"🔥","#ff6a00");
     else if (skillId === "emp") ring(120,"⚡","#65e7ff");
     else if (skillId === "missile") ring(100,"🚀","#ff8a00");
-    else if (skillId === "spinSlash") ring(110,"⚔️","#ffd45a");
+    else if (skillId === "swordBarrier") {
+        const barrier = createVFX("sword-barrier", cx, cy, 170, 170);
+        barrier.style.border = "3px solid rgba(255,220,90,.95)";
+        barrier.style.borderRadius = "50%";
+        barrier.style.boxShadow = "0 0 18px #ffd45a, 0 0 45px #ffb300, inset 0 0 25px rgba(255,220,90,.35)";
+        barrier.style.background = "radial-gradient(circle, rgba(255,220,90,.18), transparent 62%)";
+        barrier.animate([
+            { transform: "rotate(0deg) scale(.35)", opacity: 0 },
+            { transform: "rotate(120deg) scale(1)", opacity: 1 },
+            { transform: "rotate(240deg) scale(1.12)", opacity: .9 },
+            { transform: "rotate(360deg) scale(1.35)", opacity: 0 }
+        ], { duration: 700, easing: "ease-out" });
+
+        for (let i = 0; i < 6; i++) {
+            const blade = createVFX("sword-barrier-blade", cx, cy, 8, 55);
+            blade.textContent = "⚔️";
+            blade.style.fontSize = "28px";
+            blade.style.display = "flex";
+            blade.style.alignItems = "center";
+            blade.style.justifyContent = "center";
+            blade.style.transformOrigin = "center 85px";
+            blade.style.transform = `rotate(${i * 60}deg) translateY(-45px)`;
+            blade.style.filter = "drop-shadow(0 0 8px #ffd45a)";
+            blade.animate([{opacity:0, transform:`rotate(${i * 60}deg) translateY(-45px) scale(.4)`},{opacity:1, transform:`rotate(${i * 60}deg) translateY(-45px) scale(1)`},{opacity:0, transform:`rotate(${i * 60 + 25}deg) translateY(-45px) scale(.3)`}],{duration:650,easing:"ease-out"});
+        }
+    }
     else if (skillId === "groundSmash") ring(220,"💥","#ff9d3c");
     else if (skillId === "smoke") ring(150,"☁️","#a9a9a9");
     else if (skillId === "shurikenRain") ring(120,"✦","#7ddcff");
     else if (skillId === "shadowStep") ring(80,"🌑","#9d7cff");
-    else if (skillId === "tripleStrike") ring(100,"⚔️","#7ddcff");
+    else if (skillId === "bomb") {
+        const bombFlash = createVFX("bomb-skill-flash", cx, cy, 100, 100);
+        bombFlash.textContent = "💣";
+        bombFlash.style.display = "flex";
+        bombFlash.style.alignItems = "center";
+        bombFlash.style.justifyContent = "center";
+        bombFlash.style.fontSize = "42px";
+        bombFlash.style.filter = "drop-shadow(0 0 12px #ff5a36)";
+        bombFlash.animate([{transform:"scale(.2) rotate(-25deg)",opacity:0},{transform:"scale(1.1) rotate(8deg)",opacity:1},{transform:"scale(1.5) rotate(0deg)",opacity:0}],{duration:450,easing:"ease-out"});
+    }
     else if (skillId === "ice") {
-        ring(110, "❄️", "#7de8ff");
+        const ice = createVFX("ice-freeze-impact", cx, cy, 120, 120);
+        ice.style.border = "3px solid rgba(150,245,255,.95)";
+        ice.style.borderRadius = "50%";
+        ice.style.background = "radial-gradient(circle, rgba(180,250,255,.42), rgba(80,190,255,.16) 45%, transparent 72%)";
+        ice.style.boxShadow = "0 0 20px #7de8ff, 0 0 50px #35cfff, inset 0 0 30px rgba(210,255,255,.7)";
+        ice.textContent = "❄️";
+        ice.style.display = "flex";
+        ice.style.alignItems = "center";
+        ice.style.justifyContent = "center";
+        ice.style.fontSize = "38px";
+        ice.animate([{transform:"scale(.15) rotate(-20deg)",opacity:0},{transform:"scale(1) rotate(0deg)",opacity:1},{transform:"scale(1.18) rotate(12deg)",opacity:0}],{duration:650,easing:"ease-out"});
 
-        const freeze =
-            createVFX(
-                "freeze-effect",
-                p.x + 27.5,
-                p.y + 27.5,
-                100,
-                100
-            );
-
-        freeze.style.border =
-            "3px solid #7de8ff";
-
-        freeze.style.background =
-            "rgba(100,220,255,0.18)";
-
-        freeze.style.boxShadow =
-            "0 0 30px rgba(100,220,255,0.8)";
+        for (let i = 0; i < 8; i++) {
+            const shard = createVFX("ice-shard", cx, cy, 10, 24);
+            shard.textContent = "✦";
+            shard.style.color = "#dfffff";
+            shard.style.fontSize = "18px";
+            shard.style.textShadow = "0 0 10px #7de8ff";
+            const a = (Math.PI * 2 * i) / 8;
+            const d = 35 + Math.random() * 25;
+            shard.animate([{transform:"translate(0,0) scale(.2)",opacity:1},{transform:`translate(${Math.cos(a)*d}px,${Math.sin(a)*d}px) scale(1)`,opacity:0}],{duration:550,easing:"ease-out"});
+        }
     }
     else if (skillId === "teleport") ring(90,"✨","#c58cff");
     else if (skillId === "meteor") ring(150,"☄️","#ff6a22");
@@ -5494,6 +5538,70 @@ function showNewSkillEffect(p, data) {
     else return false;
     return true;
 }
+
+socket.on("meteorImpact", data => {
+    const impactX = data.x;
+    const impactY = data.y;
+    const startY = data.startY ?? (impactY - 260);
+
+    const meteor = createVFX("meteor-falling", impactX, startY, 42, 90);
+    meteor.textContent = "☄️";
+    meteor.style.display = "flex";
+    meteor.style.alignItems = "center";
+    meteor.style.justifyContent = "center";
+    meteor.style.fontSize = "38px";
+    meteor.style.filter = "drop-shadow(0 0 12px #ff6a22)";
+    meteor.style.textShadow = "0 0 18px #ff3d00, 0 0 35px #ffb347";
+
+    meteor.animate([
+        { transform: "translateY(0) scale(.65) rotate(-20deg)", opacity: 0 },
+        { transform: `translateY(${impactY - startY}px) scale(1) rotate(15deg)`, opacity: 1 }
+    ], { duration: 420, easing: "cubic-bezier(.15,.7,.25,1)" });
+
+    setTimeout(() => {
+        if (!gameArea) return;
+        const blast = createVFX("meteor-impact", impactX, impactY, 150, 150);
+        blast.style.border = "4px solid rgba(255,150,60,.95)";
+        blast.style.borderRadius = "50%";
+        blast.style.background = "radial-gradient(circle, rgba(255,245,180,.9), rgba(255,100,20,.45) 35%, transparent 72%)";
+        blast.style.boxShadow = "0 0 25px #ff9d32, 0 0 60px #ff4500";
+        blast.animate([{transform:"scale(.15)",opacity:1},{transform:"scale(1.2)",opacity:.9},{transform:"scale(1.9)",opacity:0}],{duration:500,easing:"ease-out"});
+
+        for (let i = 0; i < 10; i++) {
+            const spark = createVFX("meteor-spark", impactX, impactY, 8, 8);
+            spark.style.borderRadius = "50%";
+            spark.style.background = i % 2 ? "#ff7b22" : "#fff0a0";
+            spark.style.boxShadow = "0 0 10px #ff6a00";
+            const a = Math.random() * Math.PI * 2;
+            const d = 35 + Math.random() * 65;
+            spark.animate([{transform:"translate(0,0) scale(1)",opacity:1},{transform:`translate(${Math.cos(a)*d}px,${Math.sin(a)*d}px) scale(.15)`,opacity:0}],{duration:350+Math.random()*200,easing:"ease-out"});
+        }
+    }, 420);
+});
+
+socket.on("bombExplosion", data => {
+    const p = players[data.playerId];
+    const x = data.x;
+    const y = data.y;
+    const radius = data.radius || 85;
+
+    const blast = createVFX("bomb-explosion", x, y, radius * 2, radius * 2);
+    blast.style.border = "4px solid rgba(255,180,70,.95)";
+    blast.style.borderRadius = "50%";
+    blast.style.background = "radial-gradient(circle, rgba(255,245,180,.95), rgba(255,90,20,.5) 32%, rgba(255,30,0,.12) 62%, transparent 74%)";
+    blast.style.boxShadow = "0 0 22px #ffb347, 0 0 55px #ff4500";
+    blast.animate([{transform:"scale(.1)",opacity:1},{transform:"scale(1)",opacity:1},{transform:"scale(1.35)",opacity:0}],{duration:500,easing:"ease-out"});
+
+    for (let i = 0; i < 14; i++) {
+        const spark = createVFX("bomb-spark", x, y, 8, 8);
+        spark.style.borderRadius = "50%";
+        spark.style.background = i % 2 ? "#ff6a00" : "#fff2a8";
+        spark.style.boxShadow = "0 0 9px #ff5a00";
+        const a = Math.random() * Math.PI * 2;
+        const d = 35 + Math.random() * radius;
+        spark.animate([{transform:"translate(0,0) scale(1)",opacity:1},{transform:`translate(${Math.cos(a)*d}px,${Math.sin(a)*d}px) scale(.15)`,opacity:0}],{duration:350+Math.random()*250,easing:"ease-out"});
+    }
+});
 
 socket.on("laserEffect", data => {
     const p = players[data.playerId];
