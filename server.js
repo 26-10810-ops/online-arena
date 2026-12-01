@@ -495,7 +495,7 @@ const characterSkillPool = {
         "bloodMoonSlash",
         "shurikenRain",
         "shadowStep",
-        "tripleStrike"
+        "bomb"
     ],
     wizard: ["bigFireball", "barrier", "ice", "teleport", "meteor", "magicArrow"],
     robot: ["emp", "missile", "rocketPunch", "laser", "armor", "drone"]
@@ -3133,6 +3133,8 @@ function addProjectile(
 
         swordWave: { speed: 9, damage: 25, radius: 16, life: 900, maxDistance: 260 },
 
+        
+
         shuriken: {
 
             speed: 11,
@@ -3233,8 +3235,8 @@ function addProjectile(
         rocketPunch: { speed: 12, damage: 24, radius: 18, life: 1100, maxDistance: 350 },
         laser: { speed: 18, damage: 26, radius: 10, life: 700, maxDistance: 500 },
         drone: { speed: 5, damage: 22, radius: 17, life: 2200, maxDistance: 500 },
-        bomb: { speed: 7, damage: 22, radius: 15, life: 1200, maxDistance: 350 }
-
+        bomb: { speed: 7, damage: 22, radius: 15, life: 1200, maxDistance: 350 },
+        bloodMoonSlash: {speed: 11,damage: 18,radius: 18,life: 1300,maxDistance: 350}
 
 
     }[
