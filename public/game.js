@@ -2493,6 +2493,36 @@ socket.on(
 
 // ==============================
 
+socket.on(
+    "returnToRoom",
+    () => {
+
+        gameRunning = false;
+
+        // 게임 화면 숨기기
+        gameScreen.style.display = "none";
+
+        // 방 화면 표시
+        startScreen.style.display = "flex";
+        characterSelect.style.display = "block";
+        roomInfo.style.display = "block";
+        roomPanel.style.display = "none";
+
+        // 게임 오브젝트 정리
+        document
+            .querySelectorAll(
+                ".remote-player, .projectile"
+            )
+            .forEach(element => {
+                element.remove();
+            });
+
+        message.textContent =
+            "방으로 돌아왔습니다.";
+
+    }
+);
+
 
 
 socket.on(
@@ -3110,67 +3140,13 @@ function resetToStart() {
 
 
 menuButton.addEventListener(
-
     "click",
-
     () => {
 
-
-
-        gameRunning = false;
-
-
-
-
-
-        gameScreen.style.display =
-
-            "none";
-
-
-
-
-
-        startScreen.style.display =
-
-            "flex";
-
-
-
-
-
-        characterSelect.style.display =
-
-            "block";
-
-
-
-
-
-        roomInfo.style.display =
-
-            "block";
-
-
-
-
-
-        roomPanel.style.display =
-
-            "none";
-
-
-
-
-
-        message.textContent =
-
-            "방으로 돌아왔습니다.";
-
-
+        // 서버에 경기 종료 요청
+        socket.emit("returnToRoom");
 
     }
-
 );
 
 
