@@ -1161,7 +1161,40 @@ resultButton.addEventListener(
         roomInfo.style.display = "block";
         
         characterDetail.style.display = "block";
-        showCharacterDetail(selectedCharacter);
+
+        // 서버에 저장된 캐릭터/스킬 선택 상태를 그대로 사용
+        const me = players[myId];
+
+        if (me) {
+            selectedCharacter = me.character;
+
+            selectedSkillLoadout = {
+                1: me.skillLoadout?.[1] || null,
+                2: me.skillLoadout?.[2] || null
+            };
+
+            detailCharacter = me.character;
+
+            updateSkillCount();
+            updateSkillSelectionStatus();
+
+            const skillPool =
+                characterSkillPool[me.character] || [];
+
+            const skillQ = skillPool.find(
+                skill => skill.id === selectedSkillLoadout[2]
+            );
+
+            const skillE = skillPool.find(
+                skill => skill.id === selectedSkillLoadout[1]
+            );
+
+            selectedSkillQ.textContent =
+                skillQ?.name || "+";
+
+            selectedSkillE.textContent =
+                skillE?.name || "+";
+        }
 
         // 게임 상태 초기화
         gameRunning = false;
@@ -1968,11 +2001,6 @@ function showCharacterDetail(
 
 
     // 스킬 초기화
-
-    selectedSkillLoadout = {
-        1: null,
-        2: null
-    };
 
 
     selectedSkillQ.textContent =
@@ -5523,7 +5551,7 @@ function showNewSkillEffect(p, data) {
     }
     else if (skillId === "groundSmash") ring(220,"💥","#ff9d3c");
     else if (skillId === "bloodMoonSlash") {ring(110,"☾","#ff1744");
-        
+
     }
     else if (skillId === "shurikenRain") ring(120,"✦","#7ddcff");
     else if (skillId === "shadowStep") ring(80,"🌑","#9d7cff");
