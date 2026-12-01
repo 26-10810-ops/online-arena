@@ -111,7 +111,10 @@ function playUISound(type = "click") {
 
 const gameSounds = {
 
-    // 나이트
+    // ==========================
+    // ⚔️ 나이트
+    // ==========================
+
     knightAttack:
         "sounds/Knight_sword_attack.wav",
 
@@ -121,8 +124,20 @@ const gameSounds = {
     knightSkill2:
         "sounds/Knight_sword_energy.mp3",
 
+    knightSwordBarrier:
+        "sounds/Knight_sword_magic_barrier.wav",
 
-    // 닌자
+    knightGroundSmash:
+        "sounds/Knight_ground_smash.wav",
+
+    knightCounter:
+        "sounds/Knight_sword_parry_counter_attack.wav",
+
+
+    // ==========================
+    // 🥷 닌자
+    // ==========================
+
     ninjaAttack:
         "sounds/Ninja_shuriken.wav",
 
@@ -132,8 +147,23 @@ const gameSounds = {
     ninjaSkill2:
         "sounds/Ninja_shuriken.wav",
 
+    ninjaBloodMoon:
+        "sounds/ninja_blood_slash.wav",
 
-    // 마법사
+    ninjaShurikenRain:
+        "sounds/Ninja_multiple_shuriken_throw.mp3",
+
+    ninjaShadowStep:
+        "sounds/ninja_ninja_teleport_shadow.wav",
+
+    ninjaBomb:
+        "sounds/ninja_bomb_explosion.wav",
+
+
+    // ==========================
+    // 🧙 마법사
+    // ==========================
+
     wizardAttack:
         "sounds/Wizard_fireball.wav",
 
@@ -143,29 +173,59 @@ const gameSounds = {
     wizardSkill2:
         "sounds/wizard_barrier.wav",
 
+    wizardIce:
+        "sounds/Wizard_ice_magic_freeze.wav",
 
-    // 로봇
+    wizardTeleport:
+        "sounds/Wizard_magic_teleport_whoosh.wav",
+
+    wizardMeteor:
+        "sounds/Wizard_meteor_falling_impact.wav",
+
+    wizardMagicArrow:
+        "sounds/Wizard_magic_arrow_projectile.wav",
+
+
+    // ==========================
+    // 🤖 로봇
+    // ==========================
+
     robotAttack:
         "sounds/Robot_hit.wav",
 
     robotSkill1:
         "sounds/Robot_Emp.mp3",
 
-    robotSkill2:
-        "sounds/Robot_explosion.wav",
+    robotMissile:
+        "sounds/Robot_missile.wav",
+
+    robotRocketPunch:
+        "sounds/Robot_hit.wav",
+
+    robotLaser:
+        "sounds/Robot_laser_beam.wav",
+
+    robotArmor:
+        "sounds/Robot_armor_activation.wav",
+
+    robotDrone:
+        "sounds/Robot_drone.mp3",
 
 
-    // 플레이어 피격
+    // ==========================
+    // 플레이어
+    // ==========================
+
     playerHit:
         "sounds/Player_hit.wav",
+
     playerWin:
         "sounds/Player_win.wav",
+
     playerDefeat:
         "sounds/Player_defeat.wav"
 
-
 };
-
 
 // ==============================
 // 사운드 재생
@@ -278,18 +338,118 @@ function playCharacterAttackSound(
 // ==============================
 
 function playCharacterSkillSound(skillId) {
+
     const skillSounds = {
-        shieldBash: "knightSkill1", swordWave: "knightSkill2", counter: "knightSkill2",
-        swordBarrier: "knightSkill1", groundSmash: "knightSkill1", dashSlash: "ninjaSkill1",
-        poisonShuriken: "ninjaSkill2",bloodMoonSlash: "ninjaSkill2",shurikenRain: "ninjaSkill2",
-        shadowStep: "ninjaSkill1", bomb: "ninjaSkill2", bigFireball: "wizardSkill1",
-        barrier: "wizardSkill2", ice: "wizardSkill1", teleport: "wizardSkill2",
-        meteor: "wizardSkill1", magicArrow: "wizardSkill1", emp: "robotSkill1",
-        missile: "robotSkill2", rocketPunch: "robotSkill2", laser: "robotSkill2",
-        armor: "robotSkill2", drone: "robotSkill2"
+
+        // ==========================
+        // ⚔️ 나이트
+        // ==========================
+
+        shieldBash:
+            "knightSkill1",
+
+        swordWave:
+            "knightSkill2",
+
+        dashSlash:
+            "knightAttack",
+
+        swordBarrier:
+            "knightSwordBarrier",
+
+        groundSmash:
+            "knightGroundSmash",
+
+        counter:
+            "knightCounter",
+
+
+        // ==========================
+        // 🥷 닌자
+        // ==========================
+
+        dashSlash:
+            "ninjaSkill1",
+
+        poisonShuriken:
+            "ninjaSkill2",
+
+        bloodMoonSlash:
+            "ninjaBloodMoon",
+
+        shurikenRain:
+            "ninjaShurikenRain",
+
+        shadowStep:
+            "ninjaShadowStep",
+
+        bomb:
+            "ninjaBomb",
+
+
+        // ==========================
+        // 🧙 마법사
+        // ==========================
+
+        bigFireball:
+            "wizardSkill1",
+
+        barrier:
+            "wizardSkill2",
+
+        ice:
+            "wizardIce",
+
+        teleport:
+            "wizardTeleport",
+
+        meteor:
+            "wizardMeteor",
+
+        magicArrow:
+            "wizardMagicArrow",
+
+
+        // ==========================
+        // 🤖 로봇
+        // ==========================
+
+        emp:
+            "robotSkill1",
+
+        missile:
+            "robotMissile",
+
+        rocketPunch:
+            "robotRocketPunch",
+
+        laser:
+            "robotLaser",
+
+        armor:
+            "robotArmor",
+
+        drone:
+            "robotDrone"
+
     };
-    const soundKey = skillSounds[skillId];
-    if (soundKey) playGameSound(soundKey);
+
+
+    const soundKey =
+        skillSounds[skillId];
+
+
+    if (!soundKey) {
+        console.warn(
+            "스킬 사운드가 없습니다:",
+            skillId
+        );
+
+        return;
+    }
+
+
+    playGameSound(soundKey);
 }
 
 
