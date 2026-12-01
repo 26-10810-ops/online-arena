@@ -5096,15 +5096,10 @@ function renderProjectiles(
                 performance.now() * 0.5;
         }
 
-        const renderRadius =
-            projectile.type === "fireball"
-                ? 35
-                : projectile.radius;
-
         element.style.transform =
             `translate3d(
-                ${rs.x - renderRadius}px,
-                ${rs.y - renderRadius}px,
+                ${rs.x - projectile.radius}px,
+                ${rs.y - projectile.radius}px,
                 0
             ) rotate(${rotation}deg)`;
 
@@ -5112,20 +5107,17 @@ function renderProjectiles(
 
 
 
-        if (projectile.type === "fireball") {
+        element.style.width =
 
-            element.style.width = "70px";
-            element.style.height = "70px";
+            `${projectile.radius * 2}px`;
 
-        } else {
 
-            element.style.width =
-                `${projectile.radius * 2}px`;
 
-            element.style.height =
-                `${projectile.radius * 2}px`;
 
-        }
+
+        element.style.height =
+
+            `${projectile.radius * 2}px`;
 
 
 
@@ -5220,61 +5212,22 @@ function renderProjectiles(
         }
 
 
-        else if (projectile.type === "fireball") {
+        else if (
+            projectile.type ===
+            "fireball"
+        ) {
 
-            // Fire Slash 이미지 애니메이션
-            element.textContent = "";
+            element.textContent =
+                "🔥";
 
-            element.style.width = "70px";
-            element.style.height = "70px";
+            element.style.fontSize =
+                "25px";
 
-            element.style.border = "none";
-            element.style.borderRadius = "0";
+            element.style.filter =
+                "drop-shadow(0 0 8px #ff7b22)";
 
-            element.style.background = "transparent";
-
-            element.style.display = "block";
-
-            element.style.backgroundRepeat = "no-repeat";
-            element.style.backgroundPosition = "center";
-            element.style.backgroundSize = "contain";
-
-            // 프레임 번호 초기화
-            if (
-                element._fireballFrame === undefined
-            ) {
-                element._fireballFrame = 1;
-                element._fireballLastFrame = 0;
-            }
-
-            const now =
-                performance.now();
-
-            if (
-                now -
-                element._fireballLastFrame
-                >= 50
-            ) {
-
-                element._fireballLastFrame =
-                    now;
-
-                const frame =
-                    String(
-                        element._fireballFrame
-                    ).padStart(2, "0");
-
-                element.style.backgroundImage =
-                    `url("/effects/fireball/frame${frame}.png")`;
-
-                element._fireballFrame++;
-
-                if (
-                    element._fireballFrame > 12
-                ) {
-                    element._fireballFrame = 1;
-                }
-            }
+            element.style.textShadow =
+                "0 0 15px #ff6a00";
 
         }
 
@@ -5376,23 +5329,32 @@ function renderProjectiles(
 
 
             if (
-            !active.has(id)
-        ) {
 
-            const element =
-                projectiles[id];
+                !active.has(id)
 
-            if (element.vfxTimer) {
-                clearInterval(element.vfxTimer);
-                element.vfxTimer = null;
+            ) {
+
+
+
+                projectiles[
+
+                    id
+
+                ].remove();
+
+
+
+
+
+                delete projectiles[
+
+                    id
+
+                ];
+
+
+
             }
-
-            element.remove();
-
-            delete projectiles[id];
-
-            delete projectileRenderState[id];
-        }
 
 
 
