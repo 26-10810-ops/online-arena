@@ -449,7 +449,17 @@ const skillDefinitions = {
     groundSmash: { name: "지면 강타", cooldown: 5000, damage: 24, type: "area", range: 220 },
     counter: { name: "반격", cooldown: 6000, damage: 25, type: "counter" },
     poisonShuriken: { name: "독 수리검", cooldown: 5000, damage: 8, type: "projectile", projectileType: "poisonShuriken", speed: 10, radius: 13, life: 1200, maxDistance: 500 },
-    smoke: { name: "연막", cooldown: 5500, type: "smoke", duration: 2500 },
+    bloodMoonSlash: {
+        name: "혈월 베기",
+        cooldown: 4500,
+        damage: 18,
+        type: "projectile",
+        projectileType: "bloodMoonSlash",
+        speed: 11,
+        radius: 18,
+        life: 1300,
+        maxDistance: 350
+    },
     shurikenRain: { name: "수리검 난사", cooldown: 4500, damage: 6, type: "burst", count: 5, spread: 0.55 },
     shadowStep: { name: "그림자 이동", cooldown: 5000, type: "teleport", distance: 220 },
     bomb: { name: "폭탄 투척", cooldown: 5000, damage: 22, type: "projectile", projectileType: "bomb", speed: 7, radius: 15, life: 1200, maxDistance: 350, explosionRadius: 85 },
@@ -479,7 +489,14 @@ const skillDefinitions = {
 
 const characterSkillPool = {
     knight: ["shieldBash", "swordWave", "dashSlash", "swordBarrier", "groundSmash", "counter"],
-    ninja: ["dashSlash", "poisonShuriken", "smoke", "shurikenRain", "shadowStep", "bomb"],
+    ninja: [
+        "dashSlash",
+        "poisonShuriken",
+        "bloodMoonSlash",
+        "shurikenRain",
+        "shadowStep",
+        "tripleStrike"
+    ],
     wizard: ["bigFireball", "barrier", "ice", "teleport", "meteor", "magicArrow"],
     robot: ["emp", "missile", "rocketPunch", "laser", "armor", "drone"]
 };
@@ -3777,9 +3794,13 @@ function executeSelectedSkill(room, player, skillId, direction) {
         return;
     }
     if (skillId === "poisonShuriken") { addProjectile(room, player, "poisonShuriken", d); return; }
-    if (skillId === "smoke") {
-        player.smokeUntil = Date.now() + 2500;
-        io.to(room.code).emit("smokeEffect", { playerId : player.id, duration : 2500});
+    if (skillId === "bloodMoonSlash") {
+        addProjectile(
+            room,
+            player,
+            "bloodMoonSlash",
+            d
+        );
         return;
     }
     if (skillId === "shurikenRain") {

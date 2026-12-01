@@ -281,7 +281,7 @@ function playCharacterSkillSound(skillId) {
     const skillSounds = {
         shieldBash: "knightSkill1", swordWave: "knightSkill2", counter: "knightSkill2",
         swordBarrier: "knightSkill1", groundSmash: "knightSkill1", dashSlash: "ninjaSkill1",
-        poisonShuriken: "ninjaSkill2", smoke: "ninjaSkill2", shurikenRain: "ninjaSkill2",
+        poisonShuriken: "ninjaSkill2",bloodMoonSlash: "ninjaSkill2",shurikenRain: "ninjaSkill2",
         shadowStep: "ninjaSkill1", bomb: "ninjaSkill2", bigFireball: "wizardSkill1",
         barrier: "wizardSkill2", ice: "wizardSkill1", teleport: "wizardSkill2",
         meteor: "wizardSkill1", magicArrow: "wizardSkill1", emp: "robotSkill1",
@@ -492,9 +492,9 @@ const characterSkillPool = {
             description: "적에게 지속 피해를 주는 수리검을 던집니다."
         },
         {
-            id: "smoke",
-            name: "연막",
-            description: "연막을 만들어 적의 움직임을 방해합니다."
+            id: "bloodMoonSlash",
+            name: "혈월 베기",
+            description: "붉은 초승달 검기를 날려 적을 공격합니다."
         },
         {
             id: "shurikenRain",
@@ -4336,7 +4336,7 @@ const selectedSkillCooldowns = {
     groundSmash: 5000,
     counter: 6000,
     poisonShuriken: 5000,
-    smoke: 5500,
+    bloodMoonSlash: 4500,
     shurikenRain: 4500,
     shadowStep: 5000,
     bomb: 5000,
@@ -5290,6 +5290,45 @@ function renderProjectiles(
             element.style.filter = "drop-shadow(0 0 8px #ff5a36)";
             element.style.textShadow = "0 0 15px #ff7b3d, 0 0 28px #ff3d00";
         }
+        else if (
+            projectile.type ===
+            "bloodMoonSlash"
+        ) {
+
+            element.textContent = "☾";
+
+            element.style.color =
+                "#ff1744";
+
+            element.style.fontSize =
+                "42px";
+
+            element.style.fontWeight =
+                "bold";
+
+            element.style.textShadow =
+                "0 0 8px #ff1744, " +
+                "0 0 18px #ff003c, " +
+                "0 0 30px #ff003c";
+
+            element.style.filter =
+                "drop-shadow(0 0 8px #ff1744)";
+
+            element.style.background =
+                "radial-gradient(" +
+                "circle, " +
+                "rgba(255,30,60,0.25), " +
+                "transparent 70%" +
+                ")";
+
+            element.style.transform =
+                `translate3d(
+                    ${rs.x - projectile.radius}px,
+                    ${rs.y - projectile.radius}px,
+                    0
+                )
+                rotate(${performance.now() * 0.8}deg)`;
+        }
 
         else if (
             projectile.type ===
@@ -5483,7 +5522,9 @@ function showNewSkillEffect(p, data) {
         }
     }
     else if (skillId === "groundSmash") ring(220,"💥","#ff9d3c");
-    else if (skillId === "smoke") ring(150,"☁️","#a9a9a9");
+    else if (skillId === "bloodMoonSlash") {ring(110,"☾","#ff1744");
+        
+    }
     else if (skillId === "shurikenRain") ring(120,"✦","#7ddcff");
     else if (skillId === "shadowStep") ring(80,"🌑","#9d7cff");
     else if (skillId === "bomb") {
