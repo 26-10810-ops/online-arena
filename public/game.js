@@ -5096,10 +5096,15 @@ function renderProjectiles(
                 performance.now() * 0.5;
         }
 
+        const renderRadius =
+            projectile.type === "fireball"
+                ? 35
+                : projectile.radius;
+
         element.style.transform =
             `translate3d(
-                ${rs.x - projectile.radius}px,
-                ${rs.y - projectile.radius}px,
+                ${rs.x - renderRadius}px,
+                ${rs.y - renderRadius}px,
                 0
             ) rotate(${rotation}deg)`;
 
@@ -5107,17 +5112,20 @@ function renderProjectiles(
 
 
 
-        element.style.width =
+        if (projectile.type === "fireball") {
 
-            `${projectile.radius * 2}px`;
+            element.style.width = "70px";
+            element.style.height = "70px";
 
+        } else {
 
+            element.style.width =
+                `${projectile.radius * 2}px`;
 
+            element.style.height =
+                `${projectile.radius * 2}px`;
 
-
-        element.style.height =
-
-            `${projectile.radius * 2}px`;
+        }
 
 
 
@@ -5214,68 +5222,50 @@ function renderProjectiles(
 
         else if (projectile.type === "fireball") {
 
-            // 기존 텍스트 제거
+            // Fire Slash 이미지 애니메이션
             element.textContent = "";
 
-            // 기본 투사체 크기
             element.style.width = "70px";
             element.style.height = "70px";
 
-            element.style.background = "transparent";
             element.style.border = "none";
+            element.style.borderRadius = "0";
+
+            element.style.background = "transparent";
 
             element.style.display = "block";
 
-            element.style.backgroundImage = "none";
+            element.style.backgroundRepeat = "no-repeat";
+            element.style.backgroundPosition = "center";
+            element.style.backgroundSize = "contain";
 
-            // 처음 생성된 투사체라면 VFX 이미지 생성
-            if (!element._fireballVfx) {
-
-                const img = document.createElement("img");
-
-                img.style.position = "absolute";
-                img.style.width = "70px";
-                img.style.height = "70px";
-
-                img.style.left = "50%";
-                img.style.top = "50%";
-
-                img.style.transform =
-                    "translate(-50%, -50%)";
-
-                img.style.objectFit = "contain";
-
-                img.style.pointerEvents = "none";
-
-                img.style.zIndex = "10";
-
-                element.appendChild(img);
-
-                element._fireballVfx = img;
-
+            // 프레임 번호 초기화
+            if (
+                element._fireballFrame === undefined
+            ) {
                 element._fireballFrame = 1;
-                element._fireballLastFrame = performance.now();
+                element._fireballLastFrame = 0;
             }
 
-            // ==========================
-            // Fire Slash 프레임 애니메이션
-            // ==========================
-
-            const now = performance.now();
+            const now =
+                performance.now();
 
             if (
-                now - element._fireballLastFrame >= 50
+                now -
+                element._fireballLastFrame
+                >= 50
             ) {
 
-                element._fireballLastFrame = now;
+                element._fireballLastFrame =
+                    now;
 
                 const frame =
                     String(
                         element._fireballFrame
                     ).padStart(2, "0");
 
-                element._fireballVfx.src =
-                    `/effects/fireball/Fire%20Slash_Frame_${frame}%20(1).png`;
+                element.style.backgroundImage =
+                    `url("/effects/fireball/Fire%20Slash_Frame_${frame}%20%281%29.png")`;
 
                 element._fireballFrame++;
 
