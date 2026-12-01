@@ -5265,7 +5265,7 @@ function renderProjectiles(
                     ).padStart(2, "0");
 
                 element.style.backgroundImage =
-                    `url("/effects/fireball/Fire%20Slash_Frame_${frame}%20%281%29.png")`;
+                    `url("/effects/fireball/frame${frame}.png")`;
 
                 element._fireballFrame++;
 
