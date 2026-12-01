@@ -8611,9 +8611,103 @@ socket.on(
 
 // 방 삭제**
 
-// ==========================**
+        // ==========================**
+        // ==========================
+        // 경기 중 방으로 돌아가기
+        // ==========================
 
+        socket.on(
+            "returnToRoom",
+            () => {
 
+                const room = getRoom(socket);
+
+                const player =
+                    room?.players[socket.id];
+
+                if (
+                    !room ||
+                    !player ||
+                    !room.started
+                ) {
+                    return;
+                }       
+
+                // 경기 종료
+                room.started = false;
+
+                // 모든 투사체 제거
+                room.projectiles = [];
+
+                // 모든 플레이어를 방 대기 상태로 초기화
+                for (
+                    const p of Object.values(room.players)
+                ) {
+                    resetPlayer(p);
+                }
+
+                // 두 플레이어 모두 준비 취소
+                for (
+                    const p of Object.values(room.players)
+                ) {
+                    p.ready = false;
+                }
+
+                // 방 상태 전송
+                broadcastRoom(room);
+
+                // 클라이언트에 방으로 돌아가라는 신호
+                io.to(room.code).emit(
+                    "returnToRoom"
+                );
+            }
+        );
+        // ==========================
+        // 경기 중 방으로 돌아가기
+        // ==========================
+
+        socket.on(
+            "returnToRoom",
+            () => {
+
+                const room = getRoom(socket);
+
+                const player =
+                    room?.players[socket.id];
+
+                if (
+                    !room ||
+                    !player ||
+                    !room.started
+                ) {
+                    return;
+                }
+
+                // 경기 중단
+                room.started = false;
+
+                // 투사체 전부 제거
+                room.projectiles = [];
+
+                // 모든 플레이어 초기화
+                for (
+                    const p of Object.values(room.players)
+                ) {
+                    resetPlayer(p);
+
+                    // 다시 준비하지 않은 상태로 변경
+                    p.ready = false;
+                }
+
+                // 방 상태 갱신
+                broadcastRoom(room);
+
+                // 클라이언트에 방으로 돌아가라고 알림
+                io.to(room.code).emit(
+                    "returnToRoom"
+                );
+            }
+        );
 
 
 
