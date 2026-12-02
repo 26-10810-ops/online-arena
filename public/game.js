@@ -3,15 +3,18 @@
 // ONLINE ARENA - game.js
 
 // ==============================
+const API_BASE_URL =
+    window.BASE_URL ||
+    "https://online-arena-production-7519b64e.up.railway.app";
 
-
-
-const socket = io();
+const socket = io(API_BASE_URL, {
+    transports: ["websocket", "polling"]
+});
 
 // ==============================
 // UI SOUND SYSTEM
 // ==============================
-
+const SOUND_BASE_URL = `${API_BASE_URL}/sounds/`;
 let uiAudioContext = null;
 
 function getUIAudioContext() {
@@ -116,22 +119,22 @@ const gameSounds = {
     // ==========================
 
     knightAttack:
-        "sounds/Knight_sword_attack.wav",
+        `${SOUND_BASE_URL}Knight_sword_attack.wav`,
 
     knightSkill1:
-        "sounds/Knight_shield_attack.wav",
+        `${SOUND_BASE_URL}Knight_shield_attack.wav`,
 
     knightSkill2:
-        "sounds/Knight_sword_energy.mp3",
+        `${SOUND_BASE_URL}Knight_sword_energy.mp3`,
 
     knightSwordBarrier:
-        "sounds/Knight_sword_magic_barrier.wav",
+        `${SOUND_BASE_URL}Knight_sword_magic_barrier.wav`,
 
     knightGroundSmash:
-        "sounds/Knight_ground_smash.wav",
+        `${SOUND_BASE_URL}Knight_ground_smash.wav`,
 
     knightCounter:
-        "sounds/Knight_sword_parry_counter_attack.wav",
+        `${SOUND_BASE_URL}Knight_sword_parry_counter_attack.wav`,
 
 
     // ==========================
@@ -139,25 +142,25 @@ const gameSounds = {
     // ==========================
 
     ninjaAttack:
-        "sounds/Ninja_shuriken.wav",
+        `${SOUND_BASE_URL}Ninja_shuriken.wav`,
 
     ninjaSkill1:
-        "sounds/Ninja_dash.wav",
+        `${SOUND_BASE_URL}Ninja_dash.wav`,
 
     ninjaSkill2:
-        "sounds/Ninja_shuriken.wav",
+        `${SOUND_BASE_URL}Ninja_shuriken.wav`,
 
     ninjaBloodMoon:
-        "sounds/ninja_blood_slash.wav",
+        `${SOUND_BASE_URL}ninja_blood_slash.wav`,
 
     ninjaShurikenRain:
-        "sounds/Ninja_multiple_shuriken_throw.mp3",
+        `${SOUND_BASE_URL}Ninja_multiple_shuriken_throw.mp3`,
 
     ninjaShadowStep:
-        "sounds/ninja_ninja_teleport_shadow.wav",
+        `${SOUND_BASE_URL}ninja_ninja_teleport_shadow.wav`,
 
     ninjaBomb:
-        "sounds/ninja_bomb_explosion.wav",
+        `${SOUND_BASE_URL}ninja_bomb_explosion.wav`,
 
 
     // ==========================
@@ -165,25 +168,25 @@ const gameSounds = {
     // ==========================
 
     wizardAttack:
-        "sounds/Wizard_fireball.wav",
+        `${SOUND_BASE_URL}Wizard_fireball.wav`,
 
     wizardSkill1:
-        "sounds/Wizard_explosion.wav",
+        `${SOUND_BASE_URL}Wizard_explosion.wav`,
 
     wizardSkill2:
-        "sounds/wizard_barrier.wav",
+        `${SOUND_BASE_URL}wizard_barrier.wav`,
 
     wizardIce:
-        "sounds/Wizard_ice_magic_freeze.wav",
+        `${SOUND_BASE_URL}Wizard_ice_magic_freeze.wav`,
 
     wizardTeleport:
-        "sounds/Wizard_magic_teleport_whoosh.wav",
+        `${SOUND_BASE_URL}Wizard_magic_teleport_whoosh.wav`,
 
     wizardMeteor:
-        "sounds/Wizard_meteor_falling_impact.wav",
+        `${SOUND_BASE_URL}Wizard_meteor_falling_impact.wav`,
 
     wizardMagicArrow:
-        "sounds/Wizard_magic_arrow_projectile.wav",
+        `${SOUND_BASE_URL}Wizard_magic_arrow_projectile.wav`,
 
 
     // ==========================
@@ -191,40 +194,40 @@ const gameSounds = {
     // ==========================
 
     robotAttack:
-        "sounds/Robot_hit.wav",
+        `${SOUND_BASE_URL}Robot_hit.wav`,
 
     robotSkill1:
-        "sounds/Robot_Emp.mp3",
+        `${SOUND_BASE_URL}Robot_Emp.mp3`,
 
     robotMissile:
-        "sounds/Robot_missile.wav",
+        `${SOUND_BASE_URL}Robot_missile.wav`,
 
     robotRocketPunch:
-        "sounds/Robot_hit.wav",
+        `${SOUND_BASE_URL}Robot_hit.wav`,
 
     robotLaser:
-        "sounds/Robot_laser_beam.wav",
+        `${SOUND_BASE_URL}Robot_laser_beam.wav`,
 
     robotArmor:
-        "sounds/Robot_armor_activation.wav",
+        `${SOUND_BASE_URL}Robot_armor_activation.wav`,
 
     robotDrone:
-        "sounds/Robot_drone.mp3",
+        `${SOUND_BASE_URL}Robot_drone.mp3`,
 
 
     // ==========================
     // 플레이어
     // ==========================
-    playerClick: "sounds/Player_click.flac",
+    playerClick: `${SOUND_BASE_URL}Player_click.flac`,
 
     playerHit:
-        "sounds/Player_hit.wav",
+        `${SOUND_BASE_URL}Player_hit.wav`,
 
     playerWin:
-        "sounds/Player_win.wav",
+        `${SOUND_BASE_URL}Player_win.wav`,
 
     playerDefeat:
-        "sounds/Player_defeat.wav"
+        `${SOUND_BASE_URL}Player_defeat.wav`
 
 };
 
@@ -1546,7 +1549,7 @@ async function refreshProfile() {
     if (!token) return;
 
     try {
-        const response = await fetch("/api/me", {
+        const response = await fetch(`${API_BASE_URL}/api/me`, {
             headers: { Authorization: `Bearer ${token}` }
         });
         if (!response.ok) return;
@@ -1599,7 +1602,7 @@ async function login() {
     try {
         setAuthMessage("로그인 중...");
 
-        const data = await authRequest("/api/login", {
+        const data = await authRequest(`${API_BASE_URL}/api/login`, {
             username,
             password
         });
@@ -1607,7 +1610,7 @@ async function login() {
         localStorage.setItem("onlineArenaToken", data.token);
         showLoggedInUI(data.user);
 
-        socket.emit("authenticate", data.token);
+        .emit("authenticate", data.token);
     } catch (error) {
         setAuthMessage(error.message);
     }
@@ -1625,7 +1628,7 @@ async function register() {
     try {
         setAuthMessage("회원가입 중...");
 
-        await authRequest("/api/register", {
+        await authRequest(`${API_BASE_URL}/api/register`, {
             username,
             password
         });
@@ -1646,7 +1649,7 @@ async function checkLogin() {
     }
 
     try {
-        const response = await fetch("/api/me", {
+        const response = await fetch(`${API_BASE_URL}/api/me`, {
             headers: {
                 Authorization: `Bearer ${token}`
             }
