@@ -1610,7 +1610,7 @@ async function login() {
         localStorage.setItem("onlineArenaToken", data.token);
         showLoggedInUI(data.user);
 
-        .emit("authenticate", data.token);
+        socket.emit("authenticate", data.token);
     } catch (error) {
         setAuthMessage(error.message);
     }
