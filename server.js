@@ -14,23 +14,13 @@ const path = require("path");
 
 const cors = require("cors");
 
-
-const io = new Server(server, {
-    cors: {
-        origin: true,
-        methods: ["GET", "POST"]
-    }
-});
+const app = express();
 
 app.use(cors({
     origin: true,
     methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
     allowedHeaders: ["Content-Type", "Authorization"]
 }));
-app.use(express.json());
-
-const app = express();
-
 app.use(express.json());
 
 const db = new Database(path.join(__dirname, "online_arena.sqlite"));
@@ -169,23 +159,14 @@ app.get("/api/me", (req, res) => {
 
 
 
-const server =
+const server = http.createServer(app);
 
-
-
-    http.createServer(app);
-
-
-
-
-
-
-
-const io =
-
-
-
-    new Server(server);
+const io = new Server(server, {
+    cors: {
+        origin: true,
+        methods: ["GET", "POST"]
+    }
+});
 
 
 
